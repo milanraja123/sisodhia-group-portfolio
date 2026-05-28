@@ -21,8 +21,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cretonix Construction",
-  description: "Professional construction services",
+  title: "Sisodiya Groups",
+  description: "Manpower Supply, Construction, Trading & Training Services",
 };
 
 export default function RootLayout({

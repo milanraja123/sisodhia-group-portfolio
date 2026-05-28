@@ -31,15 +31,15 @@ export default function Navbar(_props: NavbarProps) {
   };
 
   return (
-    <nav className="relative z-40 max-w-7xl mx-auto px-6 py-6 md:py-8" id="cretonix-navbar">
+    <nav className="relative z-40 max-w-7xl mx-auto px-6 py-6 md:py-8" id="sisodiya-navbar">
       <div className="flex items-center justify-between">
-        {/* Logo (Reflecting AXIOM/Cretonix hybrid minimalist brand) */}
+        {/* Logo (Sisodiya Groups brand) */}
         <Link href="/" className="flex items-center gap-3 group cursor-pointer">
           <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center transition-transform duration-500 group-hover:rotate-90">
-            <span className="w-3" style={{ height: "2px", backgroundColor: "#fff" }} />
+            <span className="text-white font-black text-sm">S</span>
           </div>
           <span className="text-xl font-black tracking-tighter uppercase text-black font-display text-display">
-            Cretonix
+            Sisodiya
           </span>
         </Link>
 

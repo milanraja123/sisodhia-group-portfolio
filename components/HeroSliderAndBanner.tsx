@@ -30,9 +30,9 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
     {
       id: "slide1",
       imageSrc: "/images/cretonix_hero_bg_1779732718671.png",
-      tag: "Heavy Metallurgy Showcase // Phase 01",
-      title: "Redefining High-Rise Horizons",
-      desc: "Advanced vertical engineering integrating custom steel-reinforced composite columns defying gravity with elegant, high-strength architectures.",
+      tag: "Real Estate \& Construction",
+      title: "Real Estate \& Construction",
+      desc: "Building landmark spaces and infrastructure that define the future of modern India..",
       metric: "450m+ Structural Beams",
       location: "Thornridge Cir., Hawaii",
       specIcon: Building2,
@@ -40,9 +40,9 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
     {
       id: "slide2",
       imageSrc: "/images/cretonix_slider_1_1779737804374.png",
-      tag: "Raw Geometric Concrete // Phase 02",
-      title: "Crafting Cubic Masterpieces",
-      desc: "Thermally regulated concrete structures and structural skeletons engineered perfectly to manage extreme atmospheric shifts.",
+      tag: "Trading \& Commerce",
+      title: "Precision-Led Trading at Scale",
+      desc: "Connecting markets with integrity — from domestic sourcing to global export operations.",
       metric: "99.9% Tolerance Level",
       location: "Honolulu Coastal Zone",
       specIcon: Layers,
@@ -50,9 +50,19 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
     {
       id: "slide3",
       imageSrc: "/images/cretonix_slider_2_1779737823866.png",
-      tag: "Tension Architecture // Phase 03",
-      title: "Quantum Glass Cantilevers",
-      desc: "Tension-engineered balance spans and luxury steel framing layouts custom-designed to bring rugged natural spaces beautifully straight to your eyes.",
+      tag: "Business Consulting",
+      title: "Business Consulting",
+      desc: "Strategic consulting that transforms challenges into competitive advantages for businesses across India.",
+      metric: "ASTM A992 Grade Frames",
+      location: "Pacific Tech Hub",
+      specIcon: Compass,
+    },
+    {
+      id: "slide4",
+      imageSrc: "/images/cretonix_slider_2_1779737823866.png",
+      tag: "Infrastructure & Manufacturing",
+      title: "Built on Trust, Driven by Quality",
+      desc: "Reliable manufacturing operations and infrastructure development delivered on time, every time.",
       metric: "ASTM A992 Grade Frames",
       location: "Pacific Tech Hub",
       specIcon: Compass,
@@ -154,10 +164,10 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#eab308] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ca8a04]"></span>
             </span>
-            <span className="font-mono tracking-wider text-[10px] uppercase font-bold text-zinc-100 flex items-center gap-1">
+            {/* <span className="font-mono tracking-wider text-[10px] uppercase font-bold text-zinc-100 flex items-center gap-1">
               <Sparkles className="w-3 h-3 text-[#eab308]" />
               Cretonix Landmark Portfolio Live Slider
-            </span>
+            </span> */}
           </motion.div>
         </div>
 
@@ -236,7 +246,7 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
           </div>
 
           {/* Right Floating Specs Box (Glassmorphic Slider Details Banner) */}
-          <div className="lg:col-span-5 w-full flex justify-end">
+          {/* <div className="lg:col-span-5 w-full flex justify-end">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIdx}
@@ -246,12 +256,12 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
                 transition={{ duration: 0.4 }}
                 className="w-full max-w-md bg-zinc-950/40 backdrop-blur-md rounded-2xl border border-white/10 p-6 md:p-8 space-y-6 shadow-2xl relative overflow-hidden"
               >
-                {/* Thin yellow structural top bar accent */}
+               
                 <div className="absolute top-0 left-0 right-0 h-1 bg-[#eab308]"></div>
 
-                {/* Info Spec Grid */}
+                
                 <div className="space-y-4">
-                  {/* Location Info row */}
+                  
                   <div className="flex items-center gap-3 pb-4 border-b border-white/5">
                     <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-[#eab308]">
                       <MapPin className="w-4.5 h-4.5" />
@@ -266,7 +276,7 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
                     </div>
                   </div>
 
-                  {/* Calibration metric row */}
+                  
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white">
                       <CurrentIcon className="w-4.5 h-4.5" />
@@ -282,7 +292,7 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
                   </div>
                 </div>
 
-                {/* Live project details tracker */}
+               
                 <div className="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-zinc-400">
                   <span className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#10b981]" />
@@ -292,7 +302,7 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
                 </div>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </div> */}
         </div>
 
         {/* Lower Banner Navigation: Dots, Play-Pause, Slide Next/Prev controls */}

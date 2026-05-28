@@ -6,12 +6,13 @@ import {
   Building2,
   HardHat,
   Award,
-  Target,
-  Users,
-  Shield,
   Clock,
   CheckCircle,
   ArrowRight,
+  Trophy,
+  Handshake,
+  Sprout,
+  Zap,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,60 +22,59 @@ import FaqFooterSection from "@/components/FaqFooterSection";
 
 export default function AboutPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
-  const [hoveredValue, setHoveredValue] = useState<number | null>(null);
 
   const milestones = [
     {
-      year: "2009",
+      year: "2005",
       title: "Foundation Established",
-      desc: "Cretonix was founded with a vision to revolutionize structural engineering standards.",
+      desc: "Sisodiya Groups was founded with a vision to deliver excellence across multiple industries.",
     },
     {
-      year: "2014",
-      title: "500th Project Milestone",
-      desc: "Reached our 500th successful project completion with zero structural failures.",
+      year: "2010",
+      title: "Business Expansion",
+      desc: "Expanded operations to include manpower supply and construction services.",
     },
     {
-      year: "2018",
-      title: "ISO 9001 Certification",
-      desc: "Achieved international quality management certification for construction excellence.",
+      year: "2015",
+      title: "Trading Division Launch",
+      desc: "Launched our trading division for material supply across industries.",
     },
     {
-      year: "2021",
-      title: "Sustainability Initiative",
-      desc: "Launched our eco-friendly construction program using recycled steel composites.",
+      year: "2020",
+      title: "Training & Audits Services",
+      desc: "Introduced professional training and audit services for industry professionals.",
     },
     {
       year: "2024",
-      title: "5000+ Projects Completed",
-      desc: "Celebrated over 5,000 successful projects across residential and commercial sectors.",
+      title: "19 Years of Excellence",
+      desc: "Celebrating nearly two decades of trusted partnerships and successful project deliveries.",
     },
   ];
 
   const coreValues = [
     {
-      id: "precision",
-      title: "Precision Engineering",
-      desc: "Every measurement matters. We employ laser-guided surveying and CAD-integrated design protocols.",
-      icon: Target,
+      id: "excellence",
+      title: "Excellence",
+      desc: "Delivering superior quality and performance in every service we offer.",
+      icon: Trophy,
     },
     {
-      id: "safety",
-      title: "Uncompromising Safety",
-      desc: "OSHA-compliant operations with 1.2M+ hours logged without occupational incidents.",
-      icon: Shield,
+      id: "integrity",
+      title: "Integrity",
+      desc: "Building lasting relationships through honesty and transparency.",
+      icon: Handshake,
     },
     {
-      id: "teamwork",
-      title: "Collaborative Excellence",
-      desc: "250+ skilled professionals working in synchronized harmony across all project phases.",
-      icon: Users,
+      id: "growth",
+      title: "Growth",
+      desc: "Continuously evolving to meet the changing needs of our clients.",
+      icon: Sprout,
     },
     {
-      id: "reliability",
-      title: "On-Time Delivery",
-      desc: "98.7% of projects delivered within scheduled timelines with zero compromise on quality.",
-      icon: Clock,
+      id: "innovation",
+      title: "Innovation",
+      desc: "Embracing new ideas and technologies to stay ahead.",
+      icon: Zap,
     },
   ];
 
@@ -125,8 +125,8 @@ export default function AboutPage() {
       {/* Decorative top grid coordinates */}
       <div className="absolute top-2 left-6 right-6 flex justify-between text-[11px] font-mono text-neutral-300 pointer-events-none select-none z-10 max-w-7xl mx-auto">
         <span>SYS.GRID // LAT_45.24 N</span>
-        <span>CRETONIX ARCHITECTS CO.</span>
-        <span>VER_8.12_S2</span>
+        <span>SISODIYA GROUPS</span>
+        <span>EST. 2005</span>
       </div>
 
       {/* Navbar */}
@@ -149,19 +149,21 @@ export default function AboutPage() {
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
                 <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#ca8a04]">
-                  Our Story
+                  About Sisodiya Groups
                 </span>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#111111] tracking-tight leading-[1.1] font-display text-display">
-                  Building Dreams
+                  A Legacy of Trust
                   <br />
-                  <span className="text-zinc-400">Since 2009</span>
+                  <span className="text-zinc-400">& Purposeful Growth</span>
                 </h1>
               </div>
 
               <p className="text-base md:text-lg text-zinc-600 leading-relaxed max-w-xl">
-                For over 15 years, Cretonix has been at the forefront of
-                structural engineering excellence. We don&apos;t just build
-                structures — we engineer legacies that stand the test of time.
+                Sisodiya Groups is a diversified business conglomerate founded on
+                the principles of integrity, excellence, and sustainable growth.
+                Since 2005, we have been committed to delivering value across
+                multiple industries — from construction and real estate to
+                manpower solutions, trading, and professional training.
               </p>
 
               <div className="flex flex-wrap gap-4 pt-4">
@@ -186,7 +188,7 @@ export default function AboutPage() {
               <div className="relative rounded-3xl overflow-hidden aspect-[4/3] border border-zinc-200 shadow-xl group">
                 <Image
                   src="/images/cretonix_hero_bg_1779732718671.png"
-                  alt="Cretonix construction site showcasing structural excellence"
+                  alt="Sisodiya Groups construction site showcasing excellence"
                   fill
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
                   priority
@@ -198,7 +200,7 @@ export default function AboutPage() {
                   <div className="grid grid-cols-3 gap-4 text-center">
                     <div>
                       <span className="text-2xl font-black text-black font-display block">
-                        15+
+                        19+
                       </span>
                       <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
                         Years
@@ -234,40 +236,40 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5 space-y-4">
               <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#ca8a04]">
-                Our Mission
+                Our Vision
               </span>
               <h2 className="text-3xl md:text-4xl font-black tracking-tight leading-tight font-display text-display">
-                Engineering Excellence,
+                Building Trust,
                 <br />
-                Delivered with Integrity
+                Driving Progress
               </h2>
             </div>
 
             <div className="lg:col-span-7 space-y-6">
               <p className="text-zinc-400 text-base md:text-lg leading-relaxed">
-                At Cretonix, our mission is to deliver structural solutions that
-                exceed industry standards while maintaining the highest levels
-                of safety, sustainability, and client satisfaction. We believe
-                every project is an opportunity to showcase engineering
-                brilliance.
+                At Sisodiya Groups, our vision is to be a trusted partner in
+                every project we undertake. Whether it&apos;s providing skilled
+                workforce solutions, executing complex construction projects, or
+                empowering professionals through training — we bring dedication,
+                expertise, and a client-first approach to everything we do.
               </p>
               <div className="flex flex-wrap gap-6 pt-2">
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-emerald-500" />
                   <span className="text-sm font-medium text-zinc-300">
-                    ISO 9001 Certified
+                    Multi-Industry Expertise
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-emerald-500" />
                   <span className="text-sm font-medium text-zinc-300">
-                    OSHA Compliant
+                    Client-First Approach
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-emerald-500" />
                   <span className="text-sm font-medium text-zinc-300">
-                    Fully Insured
+                    Sustainable Growth
                   </span>
                 </div>
               </div>
@@ -293,15 +295,15 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {coreValues.map((value, index) => {
+            {coreValues.map((value) => {
               const Icon = value.icon;
               return (
                 <motion.div
                   key={value.id}
-                  onMouseEnter={() => setHoveredValue(index)}
-                  onMouseLeave={() => setHoveredValue(null)}
-                  className="bg-neutral-50 p-6 md:p-8 rounded-2xl border border-neutral-100 hover:border-black hover:bg-white hover:shadow-lg transition-all duration-300 group relative overflow-hidden"
-                  whileHover={{ y: -4 }}
+                  initial={{ y: 0 }}
+                  whileHover={{ y: -8 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className="bg-white p-6 md:p-8 rounded-2xl border border-zinc-100 hover:border-zinc-200 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1),0_8px_32px_-8px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15),0_12px_24px_-8px_rgba(0,0,0,0.1)] transition-shadow duration-300 group relative overflow-hidden cursor-pointer"
                 >
                   <div className="w-12 h-12 rounded-xl bg-zinc-100 flex items-center justify-center text-black group-hover:bg-zinc-900 group-hover:text-white transition-colors mb-6">
                     <Icon className="w-5 h-5" />
@@ -325,8 +327,70 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Timeline Section */}
+      {/* Partner With Us Section */}
       <section className="py-20 bg-[#fafafa] px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="bg-white rounded-3xl border border-zinc-200 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1),0_8px_32px_-8px_rgba(0,0,0,0.08)] p-8 md:p-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#ca8a04] block">
+                  Partner With Us
+                </span>
+                <h2 className="text-2xl md:text-3xl font-black text-[#111111] tracking-tight leading-tight font-display text-display">
+                  Whether you&apos;re looking to build, hire, source, or learn —
+                  <br className="hidden md:block" />
+                  <span className="text-zinc-500">Sisodiya Groups is here to help you succeed.</span>
+                </h2>
+                <p className="text-zinc-500 text-sm leading-relaxed max-w-xl">
+                  With 19+ years of experience across multiple industries, we bring the expertise,
+                  resources, and commitment needed to deliver exceptional results for every client.
+                </p>
+                <button
+                  onClick={() => setIsContactOpen(true)}
+                  className="group flex items-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 mt-4"
+                >
+                  Get in Touch
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="grid grid-cols-2 gap-6">
+                  <motion.div
+                    initial={{ y: 0 }}
+                    whileHover={{ y: -8 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                    className="bg-white rounded-2xl p-6 border border-zinc-100 text-center shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1),0_8px_32px_-8px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15),0_12px_24px_-8px_rgba(0,0,0,0.1)] transition-shadow duration-300 cursor-pointer"
+                  >
+                    <span className="text-4xl md:text-5xl font-black text-[#ca8a04] font-display block">
+                      2005
+                    </span>
+                    <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest mt-2 block">
+                      Established
+                    </span>
+                  </motion.div>
+                  <motion.div
+                    initial={{ y: 0 }}
+                    whileHover={{ y: -8 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                    className="bg-white rounded-2xl p-6 border border-zinc-100 text-center shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1),0_8px_32px_-8px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15),0_12px_24px_-8px_rgba(0,0,0,0.1)] transition-shadow duration-300 cursor-pointer"
+                  >
+                    <span className="text-4xl md:text-5xl font-black text-[#ca8a04] font-display block">
+                      19+
+                    </span>
+                    <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest mt-2 block">
+                      Years of Excellence
+                    </span>
+                  </motion.div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Timeline Section */}
+      <section className="py-20 bg-[#fafafa] border-t border-zinc-100 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left Header */}
@@ -364,7 +428,12 @@ export default function AboutPage() {
                       {/* Dot */}
                       <div className="absolute left-2.5 md:left-4.5 top-1.5 w-3 h-3 rounded-full bg-[#ca8a04] border-4 border-[#fafafa]" />
 
-                      <div className="bg-white p-6 rounded-2xl border border-zinc-200 hover:border-zinc-300 hover:shadow-md transition-all">
+                      <motion.div
+                        initial={{ y: 0 }}
+                        whileHover={{ y: -8 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                        className="bg-white p-6 rounded-2xl border border-zinc-100 hover:border-zinc-200 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1),0_8px_32px_-8px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15),0_12px_24px_-8px_rgba(0,0,0,0.1)] transition-shadow duration-300 cursor-pointer"
+                      >
                         <span className="text-[10px] font-mono font-bold text-[#ca8a04] uppercase tracking-widest">
                           {milestone.year}
                         </span>
@@ -374,7 +443,7 @@ export default function AboutPage() {
                         <p className="text-sm text-zinc-500 mt-2 leading-relaxed">
                           {milestone.desc}
                         </p>
-                      </div>
+                      </motion.div>
                     </motion.div>
                   ))}
                 </div>
@@ -402,9 +471,12 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {teamMembers.map((member) => (
-              <div
+              <motion.div
                 key={member.id}
-                className="bg-neutral-50 rounded-2xl border border-neutral-100 overflow-hidden hover:shadow-lg transition-all duration-300 group"
+                initial={{ y: 0 }}
+                whileHover={{ y: -8 }}
+                transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                className="bg-white rounded-2xl border border-zinc-100 overflow-hidden shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1),0_8px_32px_-8px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15),0_12px_24px_-8px_rgba(0,0,0,0.1)] transition-shadow duration-300 group cursor-pointer"
               >
                 {/* Avatar Placeholder */}
                 <div className="relative h-48 bg-gradient-to-br from-zinc-200 to-zinc-300 flex items-center justify-center">
@@ -427,7 +499,7 @@ export default function AboutPage() {
                     {member.specialty}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -467,7 +539,7 @@ export default function AboutPage() {
             <div className="space-y-2">
               <Clock className="w-8 h-8 mx-auto text-[#ca8a04] mb-3" />
               <span className="text-4xl md:text-5xl font-black font-display block">
-                15+
+                19+
               </span>
               <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest">
                 Years Experience

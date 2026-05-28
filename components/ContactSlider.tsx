@@ -71,7 +71,7 @@ export default function ContactSlider({ isOpen, onClose }: ContactSliderProps) {
             <div className="flex items-center justify-between px-6 py-5 border-b border-zinc-100 bg-zinc-50/50">
               <div>
                 <span className="text-xs font-mono text-zinc-500 font-bold uppercase tracking-widest">
-                  Partner with Cretonix
+                  Partner with Sisodiya Groups
                 </span>
                 <h3 className="text-xl font-bold text-neutral-900 tracking-tight text-display">
                   Discuss Your Project
@@ -185,7 +185,7 @@ export default function ContactSlider({ isOpen, onClose }: ContactSliderProps) {
                   <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-3 flex items-start gap-2.5">
                     <Shield className="w-5 h-5 text-zinc-500 shrink-0 mt-0.5" />
                     <p className="text-xs text-zinc-500 leading-normal">
-                      <strong>Secure Consultation Guarantee:</strong> Cretonix enforces complete NDA shielding on layout schemes, construction timelines, and budgetary records.
+                      <strong>Secure Consultation Guarantee:</strong> Sisodiya Groups enforces complete confidentiality on project details, timelines, and budgetary records.
                     </p>
                   </div>
 

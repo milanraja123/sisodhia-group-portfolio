@@ -13,14 +13,13 @@ interface AdvantageCard {
 
 export default function AdvantagesSection() {
   const [selectedAdvantage, setSelectedAdvantage] = useState<AdvantageCard | null>(null);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const advantages: AdvantageCard[] = [
     {
       num: "01.",
       title: "Versatility",
       description: "We have a master for every household problem",
-      detailedText: "Cretonix operates with standard engineering divisions. From custom structural foundations to heavy-duty master layouts, we scale resources to encompass commercial, industrial, and high-efficiency home setups smoothly."
+      detailedText: "Sisodiya Groups operates with dedicated divisions for manpower supply, construction, trading, and training. We scale resources to encompass commercial, industrial, and residential projects smoothly."
     },
     {
       num: "02.",
@@ -75,33 +74,33 @@ export default function AdvantagesSection() {
             </div>
           </div>
 
-          {/* Right Column: 2x2 Grid of visual cards with top-left corner bracket styling */}
+          {/* Right Column: 2x2 Grid of visual cards with floating effect */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
-            {advantages.map((adv, idx) => {
-              const isHovered = hoveredIndex === idx;
+            {advantages.map((adv) => {
               return (
-                <div
+                <motion.div
                   key={adv.num}
-                  onMouseEnter={() => setHoveredIndex(idx)}
-                  onMouseLeave={() => setHoveredIndex(null)}
                   onClick={() => setSelectedAdvantage(adv)}
-                  className="relative bg-[#FAFAFA] border border-zinc-200/60 p-6 md:p-8 rounded-xl transition-all duration-300 shadow-[0_2px_4px_rgba(0,0,0,0.01)] hover:shadow-lg hover:border-black cursor-pointer group flex flex-col justify-between"
+                  initial={{ y: 0 }}
+                  whileHover={{ y: -8 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className="relative bg-white p-6 md:p-8 rounded-2xl cursor-pointer group flex flex-col justify-between shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1),0_8px_32px_-8px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15),0_12px_24px_-8px_rgba(0,0,0,0.1)] border border-zinc-100 hover:border-zinc-200 transition-shadow duration-300"
                   style={{ minHeight: "220px" }}
                 >
-                  {/* Top-left golden/yellow corner bracket matching the image */}
+                  {/* Top-left golden/yellow corner bracket */}
                   <div className="absolute top-0 left-0 w-6 h-6">
-                    <div className="absolute top-0 left-0 w-[4px] h-[18px] bg-[#eab308] transition-transform group-hover:scale-y-110 origin-top" />
-                    <div className="absolute top-0 left-0 h-[4px] w-[18px] bg-[#eab308] transition-transform group-hover:scale-x-110 origin-left" />
+                    <div className="absolute top-0 left-0 w-[4px] h-[20px] bg-[#eab308] transition-all duration-300 group-hover:h-[24px]" />
+                    <div className="absolute top-0 left-0 h-[4px] w-[20px] bg-[#eab308] transition-all duration-300 group-hover:w-[24px]" />
                   </div>
 
-                  {/* Golden Numeric indicator matching the image */}
+                  {/* Golden Numeric indicator */}
                   <div className="text-2xl font-black text-[#eab308] tracking-wider mb-4 font-display">
                     {adv.num}
                   </div>
 
                   {/* Title and Short Description */}
                   <div className="space-y-2 mt-2">
-                    <h4 className="text-base font-bold text-[#111111] tracking-tight group-hover:text-[#ca8a04] transition-colors font-display">
+                    <h4 className="text-base font-bold text-[#111111] tracking-tight group-hover:text-[#ca8a04] transition-colors duration-300 font-display">
                       {adv.title}
                     </h4>
                     <p className="text-[12.5px] text-zinc-500 font-medium leading-relaxed font-sans line-clamp-3">
@@ -110,11 +109,11 @@ export default function AdvantagesSection() {
                   </div>
 
                   {/* Micro-interactive link showing on hover */}
-                  <div className="mt-4 pt-4 border-t border-zinc-200/50 flex justify-between items-center text-[10px] font-mono text-zinc-400 font-bold uppercase tracking-wider">
-                    <span>Explore Metric</span>
-                    <span className="text-black group-hover:translate-x-1 transition-transform">→</span>
+                  <div className="mt-4 pt-4 border-t border-zinc-100 flex justify-between items-center text-[10px] font-mono text-zinc-400 font-bold uppercase tracking-wider">
+                    <span className="group-hover:text-zinc-600 transition-colors">Explore Metric</span>
+                    <span className="text-black group-hover:translate-x-1.5 transition-transform duration-300">→</span>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>

@@ -63,7 +63,7 @@ export default function LocationDetails() {
                 <div className="flex items-center gap-2.5 text-xs text-neutral-300">
                   <Building2 className="w-3.5 h-3.5 text-zinc-400" />
                   <span>
-                    <strong>Project:</strong> Cretonix Skyslates
+                    <strong>Project:</strong> Sisodiya Heights
                   </span>
                 </div>
 

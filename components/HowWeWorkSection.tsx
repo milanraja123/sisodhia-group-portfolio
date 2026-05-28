@@ -159,7 +159,7 @@ export default function HowWeWorkSection() {
         {/* Small motivational quote footer */}
         <div className="mt-20 md:mt-28 p-6 text-center bg-white border border-zinc-250/80 rounded-2xl max-w-xl mx-auto shadow-sm">
           <p className="text-xs text-zinc-500 leading-normal font-sans italic font-medium">
-            &quot;At Cretonix, custom scale measurements, raw calculation algorithms, on-site labor standards, and structural warranty safeguards are built directly into one cohesive, effortless schedule.&quot;
+            &quot;At Sisodiya Groups, quality standards, skilled workforce, reliable supply chains, and professional training are built directly into one cohesive, client-focused approach.&quot;
           </p>
         </div>
       </div>

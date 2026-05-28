@@ -11,7 +11,6 @@ import {
   Phone,
   MapPin,
   Clock,
-  Building2,
   MessageSquare,
   ArrowRight,
 } from "lucide-react";
@@ -57,28 +56,28 @@ export default function ContactPage() {
 
   const contactInfo = [
     {
+      icon: MapPin,
+      label: "Head Office",
+      value: "12, Sarvapriya Vihar",
+      subtext: "New Delhi — 110 016, India",
+    },
+    {
       icon: Phone,
       label: "Phone",
-      value: "(913) 297-3000",
-      subtext: "Mon-Fri 7am-5pm",
+      value: "+91 98100 00000",
+      subtext: "Mon – Sat: 9:00 AM – 6:00 PM",
     },
     {
       icon: Mail,
       label: "Email",
-      value: "elitecontractor66@gmail.com",
+      value: "info@sisodiyagroups.in",
       subtext: "24hr response time",
     },
     {
-      icon: MapPin,
-      label: "Address",
-      value: "18495 South Ridgeview Road",
-      subtext: "Olathe, KS, USA",
-    },
-    {
       icon: Clock,
-      label: "Business Hours",
-      value: "Mon - Fri: 7am - 5pm",
-      subtext: "Sat: 8am - 2pm",
+      label: "Working Hours",
+      value: "Mon – Sat: 9:00 AM – 6:00 PM",
+      subtext: "Sunday Closed",
     },
   ];
 
@@ -97,67 +96,91 @@ export default function ContactPage() {
 
       {/* Decorative top grid coordinates */}
       <div className="absolute top-2 left-6 right-6 flex justify-between text-[11px] font-mono text-neutral-300 pointer-events-none select-none z-10 max-w-7xl mx-auto">
-        <span>SYS.GRID // LAT_45.24 N</span>
-        <span>CRETONIX ARCHITECTS CO.</span>
-        <span>VER_8.12_S2</span>
+        <span>SYS.GRID // LAT_28.56 N</span>
+        <span>SISODIYA GROUPS</span>
+        <span>EST. 2005</span>
       </div>
 
       {/* Navbar */}
       <Navbar onContactClick={() => setIsContactOpen(true)} />
 
-      {/* Contact Hero Section */}
-      <section className="relative py-16 md:py-20 px-6">
-        <div className="max-w-7xl mx-auto">
+      {/* Contact Hero Section with Curved Orange Background */}
+      <section className="relative pt-16 md:pt-20 pb-24 md:pb-32 px-6 bg-[#b25026] overflow-hidden">
+        {/* Decorative Elements */}
+        <div className="absolute top-20 left-10 w-20 h-20 rounded-full bg-white/5 blur-2xl" />
+        <div className="absolute top-40 right-20 w-32 h-32 rounded-full bg-white/5 blur-3xl" />
+        <div className="absolute bottom-40 left-1/4 w-24 h-24 rounded-full bg-black/10 blur-2xl" />
+
+        <div className="max-w-7xl mx-auto relative z-10">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400 mb-8">
-            <Link href="/" className="hover:text-black transition-colors">
+          <div className="flex items-center gap-2 text-[11px] font-mono text-white/60 mb-8">
+            <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
             <span>/</span>
-            <span className="text-black font-bold">Contact</span>
+            <span className="text-white font-bold">Contact</span>
           </div>
 
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#ca8a04] block mb-3">
+            <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-amber-200 block mb-3">
               Get In Touch
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#111111] tracking-tight leading-[1.1] font-display text-display mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1] font-display text-display mb-6">
               Let&apos;s Build
               <br />
-              <span className="text-zinc-400">Together</span>
+              <span className="text-amber-200">Together</span>
             </h1>
-            <p className="text-base md:text-lg text-zinc-600 leading-relaxed">
+            <p className="text-base md:text-lg text-amber-100/80 leading-relaxed">
               Ready to start your construction project? Get in touch with our
               team for a free consultation and estimate.
             </p>
           </div>
 
           {/* Contact Info Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             {contactInfo.map((info) => {
               const Icon = info.icon;
               return (
-                <div
+                <motion.div
                   key={info.label}
-                  className="bg-white p-6 rounded-2xl border border-zinc-200 hover:border-black hover:shadow-lg transition-all duration-300 group"
+                  initial={{ y: 0 }}
+                  whileHover={{ y: -8 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className="bg-white/95 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:border-white/40 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.2),0_8px_32px_-8px_rgba(0,0,0,0.15)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.25),0_12px_24px_-8px_rgba(0,0,0,0.15)] transition-shadow duration-300 group cursor-pointer"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-zinc-100 flex items-center justify-center text-black group-hover:bg-black group-hover:text-white transition-colors mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-[#b25026]/10 flex items-center justify-center text-[#b25026] group-hover:bg-[#b25026] group-hover:text-white transition-colors mb-4">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-400 block mb-1">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#b25026] block mb-1">
                     {info.label}
                   </span>
-                  <p className="text-sm font-bold text-black">{info.value}</p>
+                  <p className="text-sm font-bold text-[#111111]">{info.value}</p>
                   <p className="text-xs text-zinc-500 mt-1">{info.subtext}</p>
-                </div>
+                </motion.div>
               );
             })}
           </div>
         </div>
+
+        {/* Curved Bottom Shape */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg
+            viewBox="0 0 1440 120"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-auto"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z"
+              fill="white"
+            />
+          </svg>
+        </div>
       </section>
 
       {/* Main Contact Form Section */}
-      <section className="py-16 bg-white border-t border-b border-zinc-200 px-6">
+      <section className="py-16 bg-white border-b border-zinc-200 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             {/* Left Side - Form */}
@@ -389,7 +412,7 @@ export default function ContactPage() {
                 </p>
 
                 <a
-                  href="tel:9132973000"
+                  href="tel:+919810000000"
                   className="flex items-center gap-4 p-4 bg-white/10 rounded-xl hover:bg-white/15 transition-colors group"
                 >
                   <div className="w-12 h-12 rounded-full bg-[#ca8a04] flex items-center justify-center">
@@ -397,10 +420,10 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className="text-xl font-black font-display block group-hover:text-[#ca8a04] transition-colors">
-                      (913) 297-3000
+                      +91 98100 00000
                     </span>
                     <span className="text-xs text-zinc-400">
-                      Mon-Fri 7am-5pm
+                      Mon – Sat: 9:00 AM – 6:00 PM
                     </span>
                   </div>
                 </a>
@@ -422,9 +445,9 @@ export default function ContactPage() {
                     <MapPin className="w-5 h-5 text-zinc-400 shrink-0 mt-0.5" />
                     <div>
                       <p className="text-sm font-medium text-black">
-                        18495 South Ridgeview Road
+                        12, Sarvapriya Vihar
                       </p>
-                      <p className="text-sm text-zinc-500">Olathe, KS, USA</p>
+                      <p className="text-sm text-zinc-500">New Delhi — 110 016, India</p>
                     </div>
                   </div>
 
@@ -432,23 +455,23 @@ export default function ContactPage() {
                     <Clock className="w-5 h-5 text-zinc-400 shrink-0 mt-0.5" />
                     <div>
                       <p className="text-sm font-medium text-black">
-                        Business Hours
+                        Working Hours
                       </p>
                       <p className="text-sm text-zinc-500">
-                        Mon-Fri: 7am - 5pm
+                        Mon – Sat: 9:00 AM – 6:00 PM
                       </p>
-                      <p className="text-sm text-zinc-500">Sat: 8am - 2pm</p>
+                      <p className="text-sm text-zinc-500">Sunday Closed</p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Building2 className="w-5 h-5 text-zinc-400 shrink-0 mt-0.5" />
+                    <Mail className="w-5 h-5 text-zinc-400 shrink-0 mt-0.5" />
                     <div>
                       <p className="text-sm font-medium text-black">
-                        Structural Depot
+                        Email Us
                       </p>
                       <p className="text-sm text-zinc-500">
-                        Equipment yard open 7am-5pm daily
+                        info@sisodiyagroups.in
                       </p>
                     </div>
                   </div>
@@ -472,10 +495,10 @@ export default function ContactPage() {
                 </span>
                 <div className="space-y-2">
                   {[
-                    "Structural Framing",
-                    "Home Remodeling",
-                    "Commercial Builds",
-                    "Custom Decks",
+                    "Manpower Supply",
+                    "Construction – Real Estate & Industrial",
+                    "Trading – Material Supply",
+                    "Training & Audits",
                   ].map((service) => (
                     <Link
                       key={service}
@@ -499,15 +522,15 @@ export default function ContactPage() {
       <section className="py-16 bg-[#b25026] text-white px-6">
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <h2 className="text-3xl md:text-4xl font-black tracking-tight uppercase font-display text-display">
-            Ready to Start Building?
+            Ready to Partner With Us?
           </h2>
           <p className="text-amber-100 max-w-xl mx-auto">
-            Join thousands of satisfied clients who trusted Cretonix with their
-            construction projects.
+            Join hundreds of satisfied clients who trusted Sisodiya Groups with their
+            business needs for over 19 years.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
-              href="tel:9132973000"
+              href="tel:+919810000000"
               className="px-8 py-4 rounded-full bg-white text-zinc-900 hover:bg-neutral-100 text-[11px] font-bold uppercase tracking-widest transition-all shadow-md hover:shadow-xl flex items-center gap-2"
             >
               <Phone className="w-4 h-4" />
@@ -530,14 +553,14 @@ export default function ContactPage() {
             {/* Logo */}
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 bg-white text-black rounded-lg flex items-center justify-center shadow font-black text-lg">
-                C
+                S
               </div>
               <div>
                 <span className="text-xl font-black uppercase tracking-tighter text-white font-display block leading-none">
-                  Cretonix
+                  Sisodiya
                 </span>
                 <span className="text-[10px] uppercase tracking-widest text-[#ca8a04] font-bold font-mono">
-                  Contractors LLC
+                  Groups
                 </span>
               </div>
             </div>
@@ -560,7 +583,7 @@ export default function ContactPage() {
 
             {/* Copyright */}
             <p className="text-xs text-zinc-500">
-              &copy; 2026 Cretonix Contractors LLC
+              &copy; 2026 Sisodiya Groups. All rights reserved.
             </p>
           </div>
         </div>

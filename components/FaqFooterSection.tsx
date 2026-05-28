@@ -42,7 +42,7 @@ export default function FaqFooterSection({ onContactClick }: FaqFooterSectionPro
     {
       id: "are-you-licensed and-insured?",
       question: "Are you licensed and insured?",
-      answer: "Yes. Cretonix is fully licensed, general-liability insured under code IS-400, and bonded. We enforce rigid OSHA occupational compliance and premium warranty shielding for total client protection.",
+      answer: "Yes. Sisodiya Groups is fully licensed, general-liability insured, and bonded. We enforce rigid compliance standards and premium warranty shielding for total client protection.",
     },
     {
       id: "how-do-i-get-started",
@@ -166,29 +166,29 @@ export default function FaqFooterSection({ onContactClick }: FaqFooterSectionPro
         <div className="max-w-7xl mx-auto space-y-12">
           {/* Top Brand Header Block */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-10 border-b border-zinc-800/80">
-            {/* Custom stylized Construction Gear Brand Icon */}
+            {/* Custom stylized Brand Icon */}
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 bg-white text-black rounded-lg flex items-center justify-center shadow font-black text-lg">
-                C
+                S
               </div>
               <div>
                 <span className="text-2xl font-black uppercase tracking-tighter text-white font-display block leading-none">
-                  Cretonix
+                  Sisodiya
                 </span>
                 <span className="text-[10px] uppercase tracking-widest text-[#ca8a04] font-bold font-mono">
-                  Contractors LLC
+                  Groups
                 </span>
               </div>
             </div>
 
             <div className="max-w-md text-zinc-400 text-xs sm:text-[13px] leading-relaxed">
-              With 15 years in business and 35+ years of industry experience, our team offers reliable home building, heavy custom framing, siding, and structural repair services in and around Hawaii, USA.
+              With 19+ years in business, Sisodiya Groups offers manpower supply, construction services, material trading, and professional training & audit services across India.
             </div>
           </div>
 
           {/* Horizontally Listed Key Services Row (Mockup center aesthetic) */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 py-4 text-center border-b border-zinc-805/40">
-            {["Framing", "Siding", "Custom Decks", "Remodeling", "Porches"].map((service) => (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 text-center border-b border-zinc-805/40">
+            {["Manpower Supply", "Construction", "Trading", "Training & Audits"].map((service) => (
               <div
                 key={service}
                 className="py-3 px-1 border border-zinc-800 rounded-xl hover:border-[#ca8a04] hover:bg-zinc-900/50 transition-all duration-300 text-sm font-bold text-white uppercase tracking-wider"
@@ -207,7 +207,7 @@ export default function FaqFooterSection({ onContactClick }: FaqFooterSectionPro
               </h4>
               <ul className="space-y-2.5 text-[13px] font-semibold text-zinc-400">
                 <li>
-                  <a href="#cretonix-app" className="hover:text-white transition-colors">Home</a>
+                  <a href="#sisodiya-app" className="hover:text-white transition-colors">Home</a>
                 </li>
                 <li>
                   <a href="#about-us" className="hover:text-white transition-colors">About</a>
@@ -228,7 +228,7 @@ export default function FaqFooterSection({ onContactClick }: FaqFooterSectionPro
               </h4>
               <div className="space-y-3">
                 <p className="text-[13px] text-zinc-400 leading-relaxed font-sans font-medium">
-                  18495 South Ridgeview Road, <br className="hidden sm:inline" /> Olathe, KS, USA
+                  12, Sarvapriya Vihar, <br className="hidden sm:inline" /> New Delhi — 110 016, India
                 </p>
 
                 <div className="relative">
@@ -250,10 +250,10 @@ export default function FaqFooterSection({ onContactClick }: FaqFooterSectionPro
                       >
                         <div className="flex items-center gap-2 font-bold mb-1">
                           <MapPin className="w-3.5 h-3.5 text-red-500" />
-                          <span>Olathe Head Office</span>
+                          <span>New Delhi Head Office</span>
                         </div>
                         <p className="text-[11px] text-zinc-500 font-medium font-sans">
-                          18495 South Ridgeview Road. Structural depot operates 7am to 5pm daily.
+                          12, Sarvapriya Vihar. Office hours Mon-Sat 9am to 6pm.
                         </p>
                         <div className="bg-emerald-50 text-emerald-700 px-2 py-1 rounded text-[10px] font-mono font-bold flex items-center justify-between">
                           <span>Route Transit Ready</span>
@@ -304,7 +304,7 @@ export default function FaqFooterSection({ onContactClick }: FaqFooterSectionPro
                   Direct Line
                 </span>
                 <p className="text-lg font-black text-white hover:text-[#ca8a04] transition-colors font-display">
-                  (913) 297-3000
+                  +91 98100 00000
                 </p>
               </div>
 
@@ -313,7 +313,7 @@ export default function FaqFooterSection({ onContactClick }: FaqFooterSectionPro
                   Email
                 </span>
                 <p className="text-sm font-semibold text-zinc-300 hover:text-[#ca8a04] transition-colors break-all">
-                  elitecontractor66@gmail.com
+                  info@sisodiyagroups.in
                 </p>
               </div>
             </div>
@@ -322,7 +322,7 @@ export default function FaqFooterSection({ onContactClick }: FaqFooterSectionPro
           {/* Footer Bottom Row with standard design compliance */}
           <div className="pt-8 border-t border-zinc-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-zinc-500 font-medium">
             <span>
-              &copy; 2026 Cretonix Contractors LLC. All rights reserved.
+              &copy; 2026 Sisodiya Groups. All rights reserved.
             </span>
 
             <div className="flex items-center gap-4.5">
@@ -331,10 +331,8 @@ export default function FaqFooterSection({ onContactClick }: FaqFooterSectionPro
               <a href="#faq" className="hover:text-zinc-300 transition-colors">Cookies Settings</a>
             </div>
 
-            <div className="flex items-center gap-1 text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
-              <span>Web Design with ♥ by</span>
-              <strong className="text-zinc-300">Dotcom Design</strong>
-            </div>
+            
+            
           </div>
         </div>
       </footer>

@@ -3,19 +3,15 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
-  Building2,
-  Hammer,
-  Layers,
-  Compass,
-  Home,
-  Ruler,
-  Wrench,
-  HardHat,
   ArrowRight,
   X,
   CheckCircle,
   Clock,
   Shield,
+  Users,
+  Factory,
+  Package,
+  GraduationCap,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -37,128 +33,67 @@ interface Service {
 export default function ServicesPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
   const services: Service[] = [
     {
-      id: "structural-framing",
-      icon: Building2,
-      title: "Structural Framing",
-      shortDesc: "Heavy-duty steel and wood framing for commercial and residential projects.",
-      fullDesc: "Our structural framing division specializes in custom steel-reinforced composite columns and heavy-duty wood framing systems. We utilize laser-guided precision measurement and CAD-integrated designs to ensure perfect alignment and structural integrity for buildings of any scale.",
+      id: "manpower-supply",
+      icon: Users,
+      title: "Manpower Supply",
+      shortDesc: "Skilled, semi-skilled, and unskilled workforce solutions for all sectors.",
+      fullDesc: "We provide skilled, semi-skilled, and unskilled manpower solutions for industrial, commercial, and construction sectors. Our workforce services are designed to help businesses maintain productivity, efficiency, and operational reliability with the right talent at the right time.",
       features: [
-        "Steel-reinforced composite columns",
-        "Heavy-duty wood framing",
-        "Laser-guided precision",
-        "CAD-integrated designs",
+        "Skilled labor deployment",
+        "Semi-skilled workforce",
+        "Unskilled manpower",
+        "Flexible staffing solutions",
       ],
-      metric: "450m+ Beams Installed",
+      metric: "500+ Workers Deployed",
       image: "/images/cretonix_hero_bg_1779732718671.png",
     },
     {
-      id: "custom-siding",
-      icon: Layers,
-      title: "Custom Siding",
-      shortDesc: "Premium exterior siding solutions with weather-resistant materials.",
-      fullDesc: "Transform your property's exterior with our premium siding solutions. We offer a wide range of materials including fiber cement, vinyl, and natural wood options, all engineered to withstand extreme weather conditions while maintaining aesthetic excellence.",
+      id: "construction-real-estate",
+      icon: Factory,
+      title: "Construction – Real Estate & Industrial",
+      shortDesc: "Real estate and industrial construction with quality and timely delivery.",
+      fullDesc: "SisodiaGroups undertakes real estate and industrial construction projects with a focus on quality, safety, and timely delivery. From infrastructure development to industrial site execution, we provide dependable construction solutions tailored to client requirements.",
       features: [
-        "Fiber cement installation",
-        "Weather-resistant materials",
-        "Custom color matching",
-        "25-year warranty coverage",
+        "Real estate development",
+        "Industrial site execution",
+        "Infrastructure projects",
+        "Safety-first approach",
       ],
-      metric: "99.9% Weather Seal",
+      metric: "100+ Sites Completed",
       image: "/images/cretonix_slider_1_1779737804374.png",
     },
     {
-      id: "concrete-works",
-      icon: Compass,
-      title: "Architectural Concrete",
-      shortDesc: "Precision concrete layouts for foundations and decorative elements.",
-      fullDesc: "Our concrete division delivers thermally regulated structural foundations and architectural concrete elements. From polished floors to decorative facades, we engineer concrete solutions that combine durability with aesthetic appeal.",
+      id: "trading-material-supply",
+      icon: Package,
+      title: "Trading – Material Supply",
+      shortDesc: "Industrial and commercial material supply with competitive pricing.",
+      fullDesc: "We specialize in supplying industrial and commercial materials including PPE kits, machinery parts, tools, safety equipment, and operational essentials. Our trading services ensure quality products, competitive pricing, and reliable supply chain support for businesses.",
       features: [
-        "Foundation engineering",
-        "Polished concrete floors",
-        "Decorative facades",
-        "Thermal regulation systems",
+        "PPE kits & safety gear",
+        "Machinery parts & tools",
+        "Operational essentials",
+        "Competitive pricing",
       ],
-      metric: "ASTM C94 Compliant",
+      metric: "1000+ Products Available",
       image: "/images/cretonix_slider_2_1779737823866.png",
     },
     {
-      id: "deck-fabrication",
-      icon: Hammer,
-      title: "Deck Fabrication",
-      shortDesc: "Custom deck designs with premium composite and hardwood materials.",
-      fullDesc: "Create stunning outdoor living spaces with our custom deck fabrication services. We specialize in composite decking, hardwood installations, and multi-level deck systems designed to maximize your outdoor enjoyment.",
+      id: "training-audits",
+      icon: GraduationCap,
+      title: "Freelance – Training & Audits",
+      shortDesc: "Professional training and audit services for organizational excellence.",
+      fullDesc: "We offer professional training and audit services to help organizations improve compliance, safety standards, and operational efficiency. Our expert trainers and auditors provide comprehensive assessments and skill development programs tailored to industry needs.",
       features: [
-        "Composite decking options",
-        "Hardwood installations",
-        "Multi-level designs",
-        "Built-in lighting systems",
+        "Safety compliance training",
+        "Operational audits",
+        "Skill development programs",
+        "Certification assistance",
       ],
-      metric: "500+ Decks Built",
-      image: "/images/cretonix_step_ready_1779734190032.png",
-    },
-    {
-      id: "home-remodeling",
-      icon: Home,
-      title: "Home Remodeling",
-      shortDesc: "Complete interior and exterior renovation solutions.",
-      fullDesc: "Transform your living space with our comprehensive remodeling services. From kitchen renovations to complete home makeovers, our team delivers exceptional craftsmanship that enhances both functionality and value.",
-      features: [
-        "Kitchen renovations",
-        "Bathroom upgrades",
-        "Room additions",
-        "Whole-home makeovers",
-      ],
-      metric: "1,200+ Homes Renovated",
+      metric: "200+ Audits Completed",
       image: "/images/cretonix_step_execute_1779734174113.png",
-    },
-    {
-      id: "porch-construction",
-      icon: Ruler,
-      title: "Porch & Patio",
-      shortDesc: "Elegant porch and patio construction with custom railings.",
-      fullDesc: "Enhance your home's curb appeal and outdoor living with our porch and patio construction services. We design and build covered porches, screened enclosures, and open patios with premium materials and expert craftsmanship.",
-      features: [
-        "Covered porch designs",
-        "Screened enclosures",
-        "Custom railings",
-        "Stone patio work",
-      ],
-      metric: "800+ Porches Completed",
-      image: "/images/cretonix_step_measure_1779734137253.png",
-    },
-    {
-      id: "roofing-systems",
-      icon: HardHat,
-      title: "Roofing Systems",
-      shortDesc: "Commercial and residential roofing with advanced weatherproofing.",
-      fullDesc: "Protect your investment with our professional roofing services. We install, repair, and maintain all types of roofing systems including asphalt shingles, metal roofing, and flat commercial roofs with industry-leading warranties.",
-      features: [
-        "Asphalt shingle installation",
-        "Metal roofing systems",
-        "Flat roof specialists",
-        "Emergency repairs",
-      ],
-      metric: "50-Year Warranty",
-      image: "/images/cretonix_step_calculate_1779734157557.png",
-    },
-    {
-      id: "commercial-builds",
-      icon: Wrench,
-      title: "Commercial Builds",
-      shortDesc: "Full-scale commercial construction and tenant improvements.",
-      fullDesc: "From ground-up construction to tenant improvements, our commercial division delivers projects on time and within budget. We specialize in retail spaces, office buildings, and industrial facilities with strict adherence to commercial building codes.",
-      features: [
-        "Ground-up construction",
-        "Tenant improvements",
-        "Retail build-outs",
-        "Industrial facilities",
-      ],
-      metric: "2M+ Sq Ft Built",
-      image: "/images/cretonix_scaffold_photo_1779733453800.png",
     },
   ];
 
@@ -178,56 +113,59 @@ export default function ServicesPage() {
       {/* Decorative top grid coordinates */}
       <div className="absolute top-2 left-6 right-6 flex justify-between text-[11px] font-mono text-neutral-300 pointer-events-none select-none z-10 max-w-7xl mx-auto">
         <span>SYS.GRID // LAT_45.24 N</span>
-        <span>CRETONIX ARCHITECTS CO.</span>
+        <span>SISODIYA GROUPS</span>
         <span>VER_8.12_S2</span>
       </div>
 
       {/* Navbar */}
       <Navbar onContactClick={() => setIsContactOpen(true)} />
 
-      {/* Services Hero Section */}
-      <section className="relative py-16 md:py-24 px-6 overflow-hidden">
-        <div className="max-w-7xl mx-auto">
+      {/* Services Hero Section with Curved Background */}
+      <section className="relative pt-16 md:pt-24 pb-32 md:pb-40 px-6 bg-[#b25026] overflow-hidden">
+        {/* Decorative Elements */}
+        <div className="absolute top-20 left-10 w-20 h-20 rounded-full bg-white/5 blur-2xl" />
+        <div className="absolute top-40 right-20 w-32 h-32 rounded-full bg-white/5 blur-3xl" />
+        <div className="absolute bottom-40 left-1/4 w-24 h-24 rounded-full bg-black/10 blur-2xl" />
+
+        <div className="max-w-7xl mx-auto relative z-10">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400 mb-8">
-            <Link href="/" className="hover:text-black transition-colors">
+          <div className="flex items-center gap-2 text-[11px] font-mono text-white/60 mb-8">
+            <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
             <span>/</span>
-            <span className="text-black font-bold">Services</span>
+            <span className="text-white font-bold">Services</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-3">
-                <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#ca8a04]">
+                <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-amber-200">
                   What We Offer
                 </span>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#111111] tracking-tight leading-[1.1] font-display text-display">
-                  Premium Construction
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1] font-display text-display">
+                  Professional Business
                   <br />
-                  <span className="text-zinc-400">Services</span>
+                  <span className="text-amber-200">Services</span>
                 </h1>
               </div>
 
-              <p className="text-base md:text-lg text-zinc-600 leading-relaxed max-w-xl">
-                From structural framing to complete renovations, we deliver
-                excellence in every project. Our comprehensive services cover
-                all aspects of modern construction and remodeling.
+              <p className="text-base md:text-lg text-amber-100/80 leading-relaxed max-w-xl">
+                From manpower solutions to construction, material supply, training, branding, and event management, we deliver reliable and result-driven services tailored to modern business and industrial needs. Our comprehensive solutions are designed to enhance productivity, operational efficiency, brand visibility, and long-term business growth.
               </p>
 
               <div className="flex flex-wrap gap-4 pt-4">
                 <button
                   onClick={() => setIsContactOpen(true)}
-                  className="group flex items-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+                  className="group flex items-center gap-2 bg-white hover:bg-amber-50 text-[#b25026] text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
                 >
                   Get Free Estimate
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
                 <Link
                   href="/about"
-                  className="flex items-center gap-2 border border-zinc-300 hover:border-black text-zinc-700 hover:text-black text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full transition-all duration-300"
+                  className="flex items-center gap-2 border-2 border-white/30 hover:border-white text-white hover:bg-white/10 text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full transition-all duration-300"
                 >
                   About Our Team
                 </Link>
@@ -236,44 +174,54 @@ export default function ServicesPage() {
 
             {/* Right Stats */}
             <div className="lg:col-span-5">
-              <div className="bg-[#111111] text-white rounded-3xl p-8 space-y-6">
+              <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8 space-y-6 border border-white/20 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.2),0_8px_32px_-8px_rgba(0,0,0,0.15)]">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#ca8a04]">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#b25026]">
                     Service Excellence
                   </span>
-                  <h3 className="text-xl font-bold font-display">
+                  <h3 className="text-xl font-bold font-display text-[#111111]">
                     Why Choose Us
                   </h3>
                 </div>
 
                 <div className="space-y-4">
-                  <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl">
-                    <div className="w-10 h-10 rounded-full bg-[#ca8a04] flex items-center justify-center">
-                      <CheckCircle className="w-5 h-5 text-black" />
+                  <div className="flex items-start gap-4 p-4 bg-zinc-50 rounded-xl border border-zinc-100 hover:border-zinc-200 hover:shadow-sm transition-all">
+                    <div className="w-10 h-10 rounded-full bg-[#b25026]/10 flex items-center justify-center shrink-0 border border-[#b25026]/20">
+                      <Users className="w-5 h-5 text-[#b25026]" />
                     </div>
                     <div>
-                      <span className="text-sm font-bold block">Licensed & Insured</span>
-                      <span className="text-xs text-zinc-400">Full coverage protection</span>
+                      <span className="text-sm font-bold block text-[#111111]">Skilled & Reliable Workforce</span>
+                      <span className="text-xs text-zinc-500 leading-relaxed">Experienced professionals delivering dependable manpower and business solutions across multiple industries.</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl">
-                    <div className="w-10 h-10 rounded-full bg-[#ca8a04] flex items-center justify-center">
-                      <Clock className="w-5 h-5 text-black" />
+                  <div className="flex items-start gap-4 p-4 bg-zinc-50 rounded-xl border border-zinc-100 hover:border-zinc-200 hover:shadow-sm transition-all">
+                    <div className="w-10 h-10 rounded-full bg-[#b25026]/10 flex items-center justify-center shrink-0 border border-[#b25026]/20">
+                      <Clock className="w-5 h-5 text-[#b25026]" />
                     </div>
                     <div>
-                      <span className="text-sm font-bold block">On-Time Delivery</span>
-                      <span className="text-xs text-zinc-400">98.7% schedule adherence</span>
+                      <span className="text-sm font-bold block text-[#111111]">Quality & Timely Execution</span>
+                      <span className="text-xs text-zinc-500 leading-relaxed">We focus on maintaining high-quality standards while ensuring projects and services are delivered on schedule.</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 p-4 bg-white/5 rounded-xl">
-                    <div className="w-10 h-10 rounded-full bg-[#ca8a04] flex items-center justify-center">
-                      <Shield className="w-5 h-5 text-black" />
+                  <div className="flex items-start gap-4 p-4 bg-zinc-50 rounded-xl border border-zinc-100 hover:border-zinc-200 hover:shadow-sm transition-all">
+                    <div className="w-10 h-10 rounded-full bg-[#b25026]/10 flex items-center justify-center shrink-0 border border-[#b25026]/20">
+                      <Shield className="w-5 h-5 text-[#b25026]" />
                     </div>
                     <div>
-                      <span className="text-sm font-bold block">Warranty Protected</span>
-                      <span className="text-xs text-zinc-400">Industry-leading guarantees</span>
+                      <span className="text-sm font-bold block text-[#111111]">End-to-End Business Solutions</span>
+                      <span className="text-xs text-zinc-500 leading-relaxed">From construction and material supply to training, branding, and events, we provide complete support under one roof.</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4 p-4 bg-zinc-50 rounded-xl border border-zinc-100 hover:border-zinc-200 hover:shadow-sm transition-all">
+                    <div className="w-10 h-10 rounded-full bg-[#b25026]/10 flex items-center justify-center shrink-0 border border-[#b25026]/20">
+                      <CheckCircle className="w-5 h-5 text-[#b25026]" />
+                    </div>
+                    <div>
+                      <span className="text-sm font-bold block text-[#111111]">Client-Focused Approach</span>
+                      <span className="text-xs text-zinc-500 leading-relaxed">We deliver customized solutions tailored to business goals, operational efficiency, and long-term growth.</span>
                     </div>
                   </div>
                 </div>
@@ -281,10 +229,26 @@ export default function ServicesPage() {
             </div>
           </div>
         </div>
+
+        {/* Circular Bottom Shape - Concave Look */}
+        <div className="absolute bottom-0 left-0 right-0 overflow-hidden">
+          <svg
+            viewBox="0 0 1440 120"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-auto"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0 0C240 80 480 120 720 120C960 120 1200 80 1440 0V120H0V0Z"
+              fill="white"
+            />
+          </svg>
+        </div>
       </section>
 
       {/* Services Grid Section */}
-      <section className="py-20 bg-white border-t border-b border-zinc-200 px-6">
+      <section className="py-20 bg-white border-b border-zinc-200 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#ca8a04] block mb-3">
@@ -295,36 +259,36 @@ export default function ServicesPage() {
             </h2>
             <p className="text-zinc-500 mt-4 max-w-2xl mx-auto">
               We offer a full range of construction and remodeling services to
-              meet all your residential and commercial needs.
+              meet all needs.
             </p>
           </div>
 
           {/* Services Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {services.map((service, index) => {
+            {services.map((service) => {
               const Icon = service.icon;
               return (
                 <motion.div
                   key={service.id}
-                  onMouseEnter={() => setHoveredCard(index)}
-                  onMouseLeave={() => setHoveredCard(null)}
                   onClick={() => setSelectedService(service)}
-                  className="bg-neutral-50 p-6 rounded-2xl border border-neutral-100 hover:border-black hover:bg-white hover:shadow-xl transition-all duration-300 cursor-pointer group relative overflow-hidden"
-                  whileHover={{ y: -6 }}
+                  initial={{ y: 0 }}
+                  whileHover={{ y: -8 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className="bg-white p-6 rounded-2xl border border-zinc-100 hover:border-zinc-200 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1),0_8px_32px_-8px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15),0_12px_24px_-8px_rgba(0,0,0,0.1)] transition-shadow duration-300 cursor-pointer group relative overflow-hidden"
                 >
                   {/* Corner Accent */}
                   <div className="absolute top-0 left-0 w-6 h-6">
-                    <div className="absolute top-0 left-0 w-[3px] h-[16px] bg-[#eab308] transition-transform group-hover:scale-y-110 origin-top" />
-                    <div className="absolute top-0 left-0 h-[3px] w-[16px] bg-[#eab308] transition-transform group-hover:scale-x-110 origin-left" />
+                    <div className="absolute top-0 left-0 w-[3px] h-[18px] bg-[#eab308] transition-all duration-300 group-hover:h-[22px]" />
+                    <div className="absolute top-0 left-0 h-[3px] w-[18px] bg-[#eab308] transition-all duration-300 group-hover:w-[22px]" />
                   </div>
 
                   {/* Icon */}
-                  <div className="w-12 h-12 rounded-xl bg-zinc-100 flex items-center justify-center text-black group-hover:bg-zinc-900 group-hover:text-white transition-colors mb-5">
+                  <div className="w-12 h-12 rounded-xl bg-zinc-100 flex items-center justify-center text-black group-hover:bg-zinc-900 group-hover:text-white transition-all duration-300 mb-5">
                     <Icon className="w-5 h-5" />
                   </div>
 
                   {/* Content */}
-                  <h3 className="text-base font-bold text-zinc-900 mb-2 font-display group-hover:text-[#ca8a04] transition-colors">
+                  <h3 className="text-base font-bold text-zinc-900 mb-2 font-display group-hover:text-[#ca8a04] transition-colors duration-300">
                     {service.title}
                   </h3>
 
@@ -333,14 +297,14 @@ export default function ServicesPage() {
                   </p>
 
                   {/* Metric Badge */}
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-zinc-100 group-hover:bg-[#fef9c3] rounded-full text-[10px] font-mono font-bold text-zinc-600 group-hover:text-[#ca8a04] transition-colors">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-zinc-100 group-hover:bg-[#fef9c3] rounded-full text-[10px] font-mono font-bold text-zinc-600 group-hover:text-[#ca8a04] transition-colors duration-300">
                     {service.metric}
                   </div>
 
                   {/* View More */}
-                  <div className="mt-4 pt-4 border-t border-zinc-200/50 flex justify-between items-center text-[10px] font-mono text-zinc-400 font-bold uppercase tracking-wider">
-                    <span>View Details</span>
-                    <ArrowRight className="w-3 h-3 text-black group-hover:translate-x-1 transition-transform" />
+                  <div className="mt-4 pt-4 border-t border-zinc-100 flex justify-between items-center text-[10px] font-mono text-zinc-400 font-bold uppercase tracking-wider">
+                    <span className="group-hover:text-zinc-600 transition-colors">View Details</span>
+                    <ArrowRight className="w-3 h-3 text-black group-hover:translate-x-1.5 transition-transform duration-300" />
                   </div>
                 </motion.div>
               );
@@ -357,7 +321,7 @@ export default function ServicesPage() {
             <div className="relative rounded-3xl overflow-hidden aspect-[4/3] border border-zinc-200 shadow-xl group">
               <Image
                 src="/images/cretonix_scaffold_photo_1779733453800.png"
-                alt="Cretonix construction process"
+                alt="Sisodiya Groups construction process"
                 fill
                 className="object-cover transition-transform duration-1000 group-hover:scale-105"
               />
@@ -387,16 +351,16 @@ export default function ServicesPage() {
 
               <div className="space-y-6">
                 {[
-                  { num: "01", title: "Consultation", desc: "Free on-site assessment and project planning" },
-                  { num: "02", title: "Design & Engineering", desc: "CAD-integrated designs with precise calculations" },
-                  { num: "03", title: "Construction", desc: "Expert execution with quality materials" },
-                  { num: "04", title: "Final Inspection", desc: "Rigorous quality checks and client walkthrough" },
+                  { num: "01", title: "Consultation & Requirement Analysis", desc: "We understand client requirements through detailed discussions and strategic planning to deliver customized solutions across manpower, construction, trading, training, branding, and event services." },
+                  { num: "02", title: "Planning & Resource Management", desc: "Our team ensures efficient planning, skilled resource allocation, material sourcing, and process optimization to maintain quality, productivity, and operational efficiency." },
+                  { num: "03", title: "Execution & Service Delivery", desc: "We deliver projects and services with a focus on professionalism, safety, reliability, and timely completion while maintaining high industry standards." },
+                  { num: "04", title: "Quality Assurance & Client Support", desc: "We conduct thorough quality checks, performance reviews, and client feedback sessions to ensure satisfaction, compliance, and long-term business value." },
                 ].map((step) => (
                   <div key={step.num} className="flex gap-4 items-start">
                     <span className="text-2xl font-black text-[#ca8a04] font-display">{step.num}</span>
                     <div>
                       <h4 className="text-base font-bold text-black">{step.title}</h4>
-                      <p className="text-sm text-zinc-500">{step.desc}</p>
+                      <p className="text-sm text-zinc-500 leading-relaxed">{step.desc}</p>
                     </div>
                   </div>
                 ))}

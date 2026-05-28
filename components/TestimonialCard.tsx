@@ -14,7 +14,7 @@ const testimonialsData: Testimonial[] = [
     company: "MetroCorp Developments",
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150",
     rating: 5,
-    quote: "Cretonix entirely re-imagined our commercial masterplan workflow. Their blend of steel integrity and digital precision saved us months.",
+    quote: "Sisodiya Groups entirely re-imagined our commercial masterplan workflow. Their blend of expertise and precision saved us months.",
   },
   {
     id: "2",

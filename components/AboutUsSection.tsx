@@ -15,7 +15,6 @@ interface ProjectItem {
 
 export default function AboutUsSection() {
   const [showProjectsModal, setShowProjectsModal] = useState(false);
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
   const stats = [
     {
@@ -51,7 +50,7 @@ export default function AboutUsSection() {
   const showcaseProjects: ProjectItem[] = [
     {
       id: "p1",
-      name: "Cretonix Skyslates",
+      name: "Sisodiya Heights",
       location: "Thornridge Cir., Hawaii",
       year: "2025",
       scale: "450m+ Composite Columns",
@@ -108,7 +107,7 @@ export default function AboutUsSection() {
               {/* Construction scaffolding image */}
               <Image
                 src="/images/cretonix_scaffold_photo_1779733453800.png"
-                alt="Elite architectural scaffold framing at a Cretonix modern build site"
+                alt="Professional construction site by Sisodiya Groups"
                 fill
                 className="object-cover transition-transform duration-1000 group-hover/scaffold:scale-105"
               />
@@ -141,35 +140,36 @@ export default function AboutUsSection() {
 
           {/* Stats Cards (7 columns on large screen) */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {stats.map((stat, i) => {
+            {stats.map((stat) => {
               const Icon = stat.icon;
               return (
-                <div
+                <motion.div
                   key={stat.id}
-                  onMouseEnter={() => setHoveredCard(i)}
-                  onMouseLeave={() => setHoveredCard(null)}
-                  className="bg-white p-6 md:p-8 rounded-2xl md:rounded-3xl border border-zinc-250 hover:border-black shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
+                  initial={{ y: 0 }}
+                  whileHover={{ y: -8 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className="bg-white p-6 md:p-8 rounded-2xl md:rounded-3xl border border-zinc-100 hover:border-zinc-200 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1),0_8px_32px_-8px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15),0_12px_24px_-8px_rgba(0,0,0,0.1)] transition-shadow duration-300 flex flex-col justify-between group cursor-pointer"
                 >
                   {/* Stat Value + Icon Row */}
                   <div className="flex items-start justify-between">
-                    <span className="text-3xl md:text-4.5xl font-black tracking-tight text-black font-display text-display leading-none">
+                    <span className="text-3xl md:text-4xl font-black tracking-tight text-black font-display text-display leading-none">
                       {stat.value}
                     </span>
-                    <div className="w-10 h-10 rounded-xl bg-zinc-50 flex items-center justify-center text-black border border-zinc-200 transition-colors duration-350 group-hover:bg-zinc-950 group-hover:text-white">
-                      <Icon className="w-4.5 h-4.5" />
+                    <div className="w-10 h-10 rounded-xl bg-zinc-50 flex items-center justify-center text-black border border-zinc-200 transition-all duration-300 group-hover:bg-zinc-950 group-hover:text-white group-hover:border-zinc-950">
+                      <Icon className="w-5 h-5" />
                     </div>
                   </div>
 
                   {/* Stat Header Description */}
                   <div className="mt-6">
-                    <h4 className="text-[14.5px] font-bold text-black tracking-tight uppercase leading-none">
+                    <h4 className="text-[14.5px] font-bold text-black tracking-tight uppercase leading-none group-hover:text-[#ca8a04] transition-colors duration-300">
                       {stat.title}
                     </h4>
                     <p className="text-[12px] text-zinc-500 mt-2.5 leading-relaxed font-sans font-medium">
                       {stat.desc}
                     </p>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
