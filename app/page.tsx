@@ -11,6 +11,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Quote,
+  Home as HomeIcon,
+  Factory,
+  Truck,
+  Package,
+  MapPin,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import ContactSlider from "@/components/ContactSlider";
@@ -91,6 +96,58 @@ export default function Home() {
     setCurrentReviewPage((prev) => (prev - 1 + totalPages) % totalPages);
   };
 
+  // Portfolio projects data
+  const portfolioProjects = [
+    {
+      id: "residential-1",
+      icon: HomeIcon,
+      category: "Residential",
+      title: "Sisodiya Heights",
+      location: "Bhopal, MP",
+      description: "Premium residential complex featuring 120 luxury apartments with modern amenities and sustainable design.",
+    },
+    {
+      id: "commercial-1",
+      icon: Building2,
+      category: "Commercial",
+      title: "Vidya Commerce Hub",
+      location: "Indore, MP",
+      description: "State-of-the-art commercial complex with 50,000 sq ft of retail and office space in prime location.",
+    },
+    {
+      id: "infrastructure-1",
+      icon: Truck,
+      category: "Infrastructure",
+      title: "NH-12 Bypass Road",
+      location: "Madhya Pradesh",
+      description: "25 km highway bypass project improving connectivity and reducing urban congestion.",
+    },
+    {
+      id: "industrial-1",
+      icon: Factory,
+      category: "Industrial",
+      title: "Rajputana Industrial Park",
+      location: "Dewas, MP",
+      description: "Modern industrial park spanning 100 acres with advanced infrastructure for manufacturing units.",
+    },
+    {
+      id: "residential-2",
+      icon: HomeIcon,
+      category: "Residential",
+      title: "GreenVille Township",
+      location: "Jabalpur, MP",
+      description: "Integrated township with 500+ homes, parks, schools, and community facilities.",
+    },
+    {
+      id: "export-1",
+      icon: Package,
+      category: "Export Facility",
+      title: "Agro Export Terminal",
+      location: "Bhopal, MP",
+      description: "Cold storage and processing facility enabling agricultural exports to international markets.",
+    },
+  ];
+
   // Unique project examples for interactive exploring segment below the main hero
   const segments = [
     {
@@ -149,10 +206,74 @@ export default function Home() {
       <AdvantagesSection />
 
       {/* How We Work Section showcasing our multi-phase construction timeline */}
-      <HowWeWorkSection />
+      {/* <HowWeWorkSection /> */}
 
-      {/* Secondary Interactive Area: Architectural Capabilities Grid */}
-      <section
+      {/* Our Portfolio Section */}
+      <section id="portfolio" className="bg-[#fafafa] py-20 px-6 scroll-mt-6">
+        <div className="max-w-7xl mx-auto">
+          {/* Section Header */}
+          <div className="text-center mb-12">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#b25026] block mb-3">
+              Our Portfolio
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-[#171717] tracking-tight font-display text-display mb-4">
+              Impact Through{" "}
+              <span className="text-[#b25026]">Strategic Excellence</span>
+            </h2>
+            <p className="text-zinc-500 max-w-2xl mx-auto leading-relaxed">
+              A selection of landmark projects that reflect our commitment to quality, scale, and lasting community impact.
+            </p>
+          </div>
+
+          {/* Portfolio Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {portfolioProjects.map((project) => {
+              const Icon = project.icon;
+              return (
+                <motion.div
+                  key={project.id}
+                  initial={{ y: 0 }}
+                  whileHover={{ y: -8 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className="bg-white p-6 md:p-8 rounded-2xl border border-zinc-100 hover:border-zinc-200 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1),0_8px_32px_-8px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15),0_12px_24px_-8px_rgba(0,0,0,0.1)] transition-shadow duration-300 relative overflow-hidden group cursor-pointer"
+                >
+                  {/* Category Badge */}
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#b25026] bg-[#b25026]/10 px-3 py-1 rounded-full">
+                      {project.category}
+                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-zinc-600 group-hover:bg-[#b25026] group-hover:text-white transition-all duration-300">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                  </div>
+
+                  {/* Project Title */}
+                  <h3 className="text-lg font-bold text-zinc-900 mb-2 font-display group-hover:text-[#b25026] transition-colors duration-300">
+                    {project.title}
+                  </h3>
+
+                  {/* Location */}
+                  <div className="flex items-center gap-1.5 text-xs text-zinc-500 mb-3">
+                    <MapPin className="w-3.5 h-3.5 text-[#b25026]" />
+                    <span>{project.location}</span>
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-[13.5px] text-zinc-500 leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  {/* Corner Accent line */}
+                  <div className="absolute top-0 left-0 w-0 h-[3px] bg-[#b25026] group-hover:w-full transition-all duration-500" />
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      
+      {/* <section
         id="structural-capabilities"
         className="bg-white border-t border-b border-zinc-200 py-20 scroll-mt-6"
       >
@@ -198,7 +319,7 @@ export default function Home() {
                     {seg.desc}
                   </p>
 
-                  {/* Corner Accent line */}
+                  
                   <div className="absolute top-0 right-0 w-10 h-[3px] bg-zinc-200 group-hover:bg-[#eab308] transition-all duration-300 group-hover:w-12" />
                   <div className="absolute top-0 right-0 w-[3px] h-10 bg-zinc-200 group-hover:bg-[#eab308] transition-all duration-300 group-hover:h-12" />
                 </motion.div>
@@ -206,7 +327,7 @@ export default function Home() {
             })}
           </div>
 
-          {/* Quick interactive safety metric counter */}
+         
           <div className="mt-12 bg-neutral-50 border border-neutral-100 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
               <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
@@ -226,7 +347,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Client Reviews Section */}
       <section className="py-20 bg-[#b25026] px-6">
@@ -329,7 +450,7 @@ export default function Home() {
       <FaqFooterSection onContactClick={() => setIsContactOpen(true)} />
 
       {/* Floating interactive sound/ambient helper as neat craftsman detail */}
-      <div className="fixed bottom-6 left-6 z-40 hidden md:block">
+      {/* <div className="fixed bottom-6 left-6 z-40 hidden md:block">
         <button
           onClick={() => setAmbientSound(!ambientSound)}
           className={`flex items-center gap-2.5 px-3 py-2 rounded-full border bg-white shadow-md text-xs font-mono font-medium transition-all ${
@@ -341,10 +462,10 @@ export default function Home() {
           <span>{ambientSound ? "Ambient Site Active" : "Ambient Sound"}</span>
         </button>
 
-        {/* Real hidden audio generator if sound active */}
+        
         {ambientSound && (
           <div className="hidden">
-            {/* Elegant, safe browser-native oscilator details or small synth to sound like gentle industrial hum of welding */}
+            
             <span className="animate-ping bg-black w-1 h-1 rounded-full"></span>
             <iframe
               width="0"
@@ -355,7 +476,7 @@ export default function Home() {
             />
           </div>
         )}
-      </div>
+      </div> */}
 
       {/* Discuss Project Slider Off-canvas drawer */}
       <ContactSlider isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />

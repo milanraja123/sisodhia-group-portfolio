@@ -175,7 +175,7 @@ export default function AboutPage() {
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
                 <Link
-                  href="/#structural-capabilities"
+                  href="/services"
                   className="flex items-center gap-2 border border-zinc-300 hover:border-black text-zinc-700 hover:text-black text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full transition-all duration-300"
                 >
                   View Services
@@ -279,7 +279,7 @@ export default function AboutPage() {
       </section>
 
       {/* Core Values Section */}
-      <section className="py-20 bg-white border-t border-b border-zinc-200 px-6">
+      <section className="py-20 bg-[#fafafa] border-t border-b border-zinc-200 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#ca8a04] block mb-3">
@@ -390,10 +390,10 @@ export default function AboutPage() {
       </section>
 
       {/* Timeline Section */}
-      <section className="py-20 bg-[#fafafa] border-t border-zinc-100 px-6">
+      {/* <section className="py-20 bg-[#fafafa] border-t border-zinc-100 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            {/* Left Header */}
+           
             <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
               <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#ca8a04] block">
                 Our Journey
@@ -409,10 +409,10 @@ export default function AboutPage() {
               </p>
             </div>
 
-            {/* Timeline */}
+           
             <div className="lg:col-span-8">
               <div className="relative">
-                {/* Vertical Line */}
+               
                 <div className="absolute left-4 md:left-6 top-0 bottom-0 w-[2px] bg-zinc-200" />
 
                 <div className="space-y-8">
@@ -425,7 +425,7 @@ export default function AboutPage() {
                       viewport={{ once: true }}
                       className="relative pl-12 md:pl-16"
                     >
-                      {/* Dot */}
+                      
                       <div className="absolute left-2.5 md:left-4.5 top-1.5 w-3 h-3 rounded-full bg-[#ca8a04] border-4 border-[#fafafa]" />
 
                       <motion.div
@@ -451,10 +451,10 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Leadership Team Section */}
-      <section className="py-20 bg-white border-t border-zinc-200 px-6">
+      {/* <section className="py-20 bg-white border-t border-zinc-200 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#ca8a04] block mb-3">
@@ -478,7 +478,7 @@ export default function AboutPage() {
                 transition={{ type: "spring", stiffness: 400, damping: 25 }}
                 className="bg-white rounded-2xl border border-zinc-100 overflow-hidden shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1),0_8px_32px_-8px_rgba(0,0,0,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15),0_12px_24px_-8px_rgba(0,0,0,0.1)] transition-shadow duration-300 group cursor-pointer"
               >
-                {/* Avatar Placeholder */}
+                
                 <div className="relative h-48 bg-gradient-to-br from-zinc-200 to-zinc-300 flex items-center justify-center">
                   <div className="w-20 h-20 rounded-full bg-zinc-400 flex items-center justify-center">
                     <HardHat className="w-10 h-10 text-white" />
@@ -503,7 +503,7 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Stats Banner */}
       <section className="py-16 bg-[#111111] text-white px-6">

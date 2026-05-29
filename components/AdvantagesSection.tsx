@@ -63,7 +63,7 @@ export default function AdvantagesSection() {
             </p>
 
             {/* Accent Button matching the image block */}
-            <div>
+            {/* <div>
               <button
                 onClick={() => setSelectedAdvantage(advantages[0])}
                 className="group flex items-center justify-center gap-3 bg-black hover:bg-zinc-800 text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-widest px-8 py-4.5 rounded shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
@@ -71,7 +71,7 @@ export default function AdvantagesSection() {
                 View More Details
                 <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </button>
-            </div>
+            </div> */}
           </div>
 
           {/* Right Column: 2x2 Grid of visual cards with floating effect */}

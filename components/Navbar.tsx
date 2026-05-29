@@ -49,7 +49,7 @@ export default function Navbar(_props: NavbarProps) {
             <div key={item.label} className="relative group">
               <Link
                 href={item.href}
-                className={`flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest transition-all duration-200 cursor-pointer py-1.5 ${
+                className={`flex items-center gap-1.5 text-[14px] font-bold uppercase tracking-widest transition-all duration-200 cursor-pointer py-1.5 ${
                   isActive(item.href)
                     ? "text-[#111111]"
                     : "text-zinc-400 hover:text-black"
@@ -70,7 +70,7 @@ export default function Navbar(_props: NavbarProps) {
         </div>
 
         {/* Get Quote Button */}
-        <div className="hidden md:flex items-center">
+        {/* <div className="hidden md:flex items-center">
           <Link
             href="/contact"
             className="group flex items-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-[10px] font-bold uppercase tracking-widest px-6 py-2.5 rounded-full shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
@@ -78,7 +78,7 @@ export default function Navbar(_props: NavbarProps) {
             Get Quote
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300 text-zinc-300" />
           </Link>
-        </div>
+        </div> */}
 
         {/* Mobile Menu Button */}
         <div className="md:hidden flex items-center">

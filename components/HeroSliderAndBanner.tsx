@@ -79,11 +79,12 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
     const intervalTime = 50; // Update progress bar every 50ms
     const slideDuration = 6000; // 6 seconds per slide
     const increment = (intervalTime / slideDuration) * 100;
+    const totalSlides = slides.length;
 
     timerRef.current = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
-          setCurrentIdx((curr) => (curr + 1) % slides.length);
+          setCurrentIdx((curr) => (curr + 1) % totalSlides);
           return 0;
         }
         return prev + increment;
@@ -93,7 +94,7 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPlaying, currentIdx, slides.length]);
+  }, [isPlaying, slides.length]);
 
   const handleNext = () => {
     setCurrentIdx((prev) => (prev + 1) % slides.length);
@@ -236,12 +237,12 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
               </button>
 
-              <a
+              {/* <a
                 href="#about-us"
                 className="inline-flex items-center gap-2 hover:text-[#eab308] text-xs font-mono font-bold uppercase tracking-widest px-4 py-3 border border-white/15 bg-white/5 backdrop-blur-sm rounded-full hover:bg-white/10 transition-colors"
               >
                 Learn Specifications
-              </a>
+              </a> */}
             </div>
           </div>
 

@@ -328,12 +328,12 @@ export default function ServicesPage() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
               {/* Overlay Badge */}
-              <div className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm rounded-xl p-4 border border-zinc-200">
+              {/* <div className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm rounded-xl p-4 border border-zinc-200">
                 <span className="text-3xl font-black text-black font-display block">5K+</span>
                 <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
                   Projects Delivered
                 </span>
-              </div>
+              </div> */}
             </div>
 
             {/* Right Content */}

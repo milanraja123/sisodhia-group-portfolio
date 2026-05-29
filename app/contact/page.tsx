@@ -184,7 +184,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             {/* Left Side - Form */}
-            <div className="lg:col-span-7">
+            {/* <div className="lg:col-span-7">
               <div className="bg-[#fafafa] rounded-3xl border border-zinc-200 p-8 md:p-10">
                 {!isSubmitted ? (
                   <>
@@ -202,7 +202,7 @@ export default function ContactPage() {
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-6">
-                      {/* Name & Email Row */}
+                     
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-[10px] font-bold text-zinc-500 tracking-widest uppercase mb-1.5">
@@ -243,7 +243,7 @@ export default function ContactPage() {
                         </div>
                       </div>
 
-                      {/* Phone */}
+                     
                       <div>
                         <label className="block text-[10px] font-bold text-zinc-500 tracking-widest uppercase mb-1.5">
                           Phone Number
@@ -260,7 +260,7 @@ export default function ContactPage() {
                         </div>
                       </div>
 
-                      {/* Project Type */}
+                      
                       <div>
                         <label className="block text-[10px] font-bold text-zinc-500 tracking-widest uppercase mb-1.5">
                           Project Type
@@ -287,7 +287,7 @@ export default function ContactPage() {
                         </div>
                       </div>
 
-                      {/* Budget */}
+                     
                       <div>
                         <label className="block text-[10px] font-bold text-zinc-500 tracking-widest uppercase mb-1.5">
                           Estimated Budget
@@ -306,7 +306,7 @@ export default function ContactPage() {
                         </select>
                       </div>
 
-                      {/* Project Details */}
+                     
                       <div>
                         <label className="block text-[10px] font-bold text-zinc-500 tracking-widest uppercase mb-1.5">
                           Project Details
@@ -326,7 +326,7 @@ export default function ContactPage() {
                         </div>
                       </div>
 
-                      {/* Security Note */}
+                      
                       <div className="bg-white border border-zinc-200 rounded-xl p-4 flex items-start gap-3">
                         <Shield className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                         <p className="text-xs text-zinc-500 leading-relaxed">
@@ -336,7 +336,7 @@ export default function ContactPage() {
                         </p>
                       </div>
 
-                      {/* Submit Button */}
+                      
                       <button
                         type="submit"
                         disabled={isSubmitting}
@@ -391,38 +391,38 @@ export default function ContactPage() {
                   </motion.div>
                 )}
               </div>
-            </div>
+            </div> */}
 
-            {/* Right Side - Info */}
-            <div className="lg:col-span-5 space-y-8">
+            {/* Contact Info Cards - Full Width */}
+            <div className="lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Quick Contact Card */}
-              <div className="bg-[#111111] text-white rounded-3xl p-8">
+              <div className="bg-white rounded-3xl border border-zinc-200 p-8">
                 <div className="space-y-1 mb-6">
                   <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#ca8a04]">
                     Direct Line
                   </span>
-                  <h3 className="text-xl font-bold font-display">
+                  <h3 className="text-xl font-bold text-black font-display">
                     Prefer to Call?
                   </h3>
                 </div>
 
-                <p className="text-zinc-400 text-sm mb-6">
+                <p className="text-zinc-500 text-sm mb-6">
                   Speak directly with our project consultants for immediate
                   assistance.
                 </p>
 
                 <a
                   href="tel:+919810000000"
-                  className="flex items-center gap-4 p-4 bg-white/10 rounded-xl hover:bg-white/15 transition-colors group"
+                  className="flex items-center gap-4 p-4 bg-zinc-50 rounded-xl hover:bg-zinc-100 transition-colors group border border-zinc-100"
                 >
                   <div className="w-12 h-12 rounded-full bg-[#ca8a04] flex items-center justify-center">
-                    <Phone className="w-5 h-5 text-black" />
+                    <Phone className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <span className="text-xl font-black font-display block group-hover:text-[#ca8a04] transition-colors">
+                    <span className="text-xl font-black text-black font-display block group-hover:text-[#ca8a04] transition-colors">
                       +91 98100 00000
                     </span>
-                    <span className="text-xs text-zinc-400">
+                    <span className="text-xs text-zinc-500">
                       Mon – Sat: 9:00 AM – 6:00 PM
                     </span>
                   </div>
@@ -529,13 +529,13 @@ export default function ContactPage() {
             business needs for over 19 years.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a
+            {/* <a
               href="tel:+919810000000"
               className="px-8 py-4 rounded-full bg-white text-zinc-900 hover:bg-neutral-100 text-[11px] font-bold uppercase tracking-widest transition-all shadow-md hover:shadow-xl flex items-center gap-2"
             >
               <Phone className="w-4 h-4" />
               Call Now
-            </a>
+            </a> */}
             <Link
               href="/services"
               className="px-8 py-4 rounded-full border-2 border-white text-white hover:bg-white hover:text-zinc-900 text-[11px] font-bold uppercase tracking-widest transition-all"

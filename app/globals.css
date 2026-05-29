@@ -1,21 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  /* All fonts use Poppins for consistency */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-roboto-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 /* Custom styles for smooth experience */
 html, body {
-  font-family: var(--font-sans);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   background-color: #FAFAFA;
   color: #111111;
   overflow-x: hidden;
 }
 
+/* Display text also uses Poppins */
 .text-display {
-  font-family: var(--font-display);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Font display class */
+.font-display {
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Monospace for code elements */
+.font-mono {
+  font-family: var(--font-roboto-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 .clip-left-half {
