@@ -17,6 +17,7 @@ import {
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import ContactSlider from "@/components/ContactSlider";
+import FaqFooterSection from "@/components/FaqFooterSection";
 import { ProjectForm } from "@/types";
 
 export default function ContactPage() {
@@ -64,8 +65,8 @@ export default function ContactPage() {
     {
       icon: Phone,
       label: "Phone",
-      value: "+91 98100 00000",
-      subtext: "Mon – Sat: 9:00 AM – 6:00 PM",
+      value: "+91 90148 20818",
+      subtext: "Mr. Vikky",
     },
     {
       icon: Mail,
@@ -411,22 +412,24 @@ export default function ContactPage() {
                   assistance.
                 </p>
 
-                <a
-                  href="tel:+919810000000"
-                  className="flex items-center gap-4 p-4 bg-zinc-50 rounded-xl hover:bg-zinc-100 transition-colors group border border-zinc-100"
-                >
-                  <div className="w-12 h-12 rounded-full bg-[#ca8a04] flex items-center justify-center">
-                    <Phone className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <span className="text-xl font-black text-black font-display block group-hover:text-[#ca8a04] transition-colors">
-                      +91 98100 00000
-                    </span>
-                    <span className="text-xs text-zinc-500">
-                      Mon – Sat: 9:00 AM – 6:00 PM
-                    </span>
-                  </div>
-                </a>
+                <div className="space-y-3">
+                  <a
+                    href="tel:+919014820818"
+                    className="flex items-center gap-4 p-4 bg-zinc-50 rounded-xl hover:bg-zinc-100 transition-colors group border border-zinc-100"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-[#ca8a04] flex items-center justify-center">
+                      <Phone className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <span className="text-lg font-black text-black font-display block group-hover:text-[#ca8a04] transition-colors">
+                        +91 90148 20818
+                      </span>
+                      <span className="text-xs text-zinc-500">
+                        Mr. Vikky
+                      </span>
+                    </div>
+                  </a>
+                </div>
               </div>
 
               {/* Office Location Card */}
@@ -499,6 +502,7 @@ export default function ContactPage() {
                     "Construction – Real Estate & Industrial",
                     "Trading – Material Supply",
                     "Training & Audits",
+                    "Advertising, Branding & Events",
                   ].map((service) => (
                     <Link
                       key={service}
@@ -546,48 +550,8 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-[#171719] text-[#FAFAFA] py-12 px-6 border-t border-zinc-800">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            {/* Logo */}
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-white text-black rounded-lg flex items-center justify-center shadow font-black text-lg">
-                S
-              </div>
-              <div>
-                <span className="text-xl font-black uppercase tracking-tighter text-white font-display block leading-none">
-                  Sisodiya
-                </span>
-                <span className="text-[10px] uppercase tracking-widest text-[#ca8a04] font-bold font-mono">
-                  Groups
-                </span>
-              </div>
-            </div>
-
-            {/* Links */}
-            <div className="flex items-center gap-6 text-sm text-zinc-400">
-              <Link href="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              <Link href="/about" className="hover:text-white transition-colors">
-                About
-              </Link>
-              <Link href="/services" className="hover:text-white transition-colors">
-                Services
-              </Link>
-              <Link href="/contact" className="hover:text-white transition-colors">
-                Contact
-              </Link>
-            </div>
-
-            {/* Copyright */}
-            <p className="text-xs text-zinc-500">
-              &copy; 2026 Sisodiya Groups. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
+      {/* FAQ and Footer Section */}
+      <FaqFooterSection onContactClick={() => setIsContactOpen(true)} />
 
       {/* Contact Slider (for navbar button) */}
       <ContactSlider

@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, ArrowRight } from "lucide-react";
+import logo from "@/assests/SG_logo.png"
 
 interface NavbarProps {
   onContactClick?: () => void;
@@ -34,13 +36,15 @@ export default function Navbar(_props: NavbarProps) {
     <nav className="relative z-40 max-w-7xl mx-auto px-6 py-6 md:py-8" id="sisodiya-navbar">
       <div className="flex items-center justify-between">
         {/* Logo (Sisodiya Groups brand) */}
-        <Link href="/" className="flex items-center gap-3 group cursor-pointer">
-          <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center transition-transform duration-500 group-hover:rotate-90">
-            <span className="text-white font-black text-sm">S</span>
-          </div>
-          <span className="text-xl font-black tracking-tighter uppercase text-black font-display text-display">
-            Sisodiya
-          </span>
+        <Link href="/" className="flex items-center cursor-pointer">
+          <Image
+            src={logo}
+            alt="Sisodiya Group"
+            width={180}
+            height={60}
+            className="h-12 md:h-14 w-auto object-contain"
+            priority
+          />
         </Link>
 
         {/* Desktop Menu using clean uppercase links */}

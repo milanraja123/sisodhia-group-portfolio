@@ -12,6 +12,7 @@ import {
   Factory,
   Package,
   GraduationCap,
+  Megaphone,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -95,6 +96,21 @@ export default function ServicesPage() {
       metric: "200+ Audits Completed",
       image: "/images/cretonix_step_execute_1779734174113.png",
     },
+    {
+      id: "advertising-branding-events",
+      icon: Megaphone,
+      title: "Advertising, Branding & Events",
+      shortDesc: "Creative advertising, branding, and event management for market visibility.",
+      fullDesc: "SisodiaGroups provides creative advertising, branding, and event management services to help businesses build strong market visibility and brand identity. From promotional campaigns to corporate events, we deliver impactful solutions that enhance audience engagement.",
+      features: [
+        "Promotional campaigns",
+        "Brand identity design",
+        "Corporate event management",
+        "Audience engagement strategies",
+      ],
+      metric: "50+ Events Delivered",
+      image: "/images/cretonix_hero_bg_1779732718671.png",
+    },
   ];
 
   return (
@@ -155,7 +171,7 @@ export default function ServicesPage() {
                 From manpower solutions to construction, material supply, training, branding, and event management, we deliver reliable and result-driven services tailored to modern business and industrial needs. Our comprehensive solutions are designed to enhance productivity, operational efficiency, brand visibility, and long-term business growth.
               </p>
 
-              <div className="flex flex-wrap gap-4 pt-4">
+              {/* <div className="flex flex-wrap gap-4 pt-4">
                 <button
                   onClick={() => setIsContactOpen(true)}
                   className="group flex items-center gap-2 bg-white hover:bg-amber-50 text-[#b25026] text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
@@ -169,7 +185,7 @@ export default function ServicesPage() {
                 >
                   About Our Team
                 </Link>
-              </div>
+              </div> */}
             </div>
 
             {/* Right Stats */}
@@ -264,7 +280,7 @@ export default function ServicesPage() {
           </div>
 
           {/* Services Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((service) => {
               const Icon = service.icon;
               return (
@@ -366,13 +382,13 @@ export default function ServicesPage() {
                 ))}
               </div>
 
-              <button
+              {/* <button
                 onClick={() => setIsContactOpen(true)}
                 className="group flex items-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300"
               >
                 Start Your Project
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </button> */}
             </div>
           </div>
         </div>
@@ -388,12 +404,14 @@ export default function ServicesPage() {
             Get a free consultation and estimate for your construction or
             remodeling project. Our experts are ready to help.
           </p>
+          <Link href={"/contacts"}>
           <button
             onClick={() => setIsContactOpen(true)}
             className="px-8 py-4 rounded-full bg-white text-zinc-900 hover:bg-neutral-100 text-[11px] font-bold uppercase tracking-widest transition-all duration-300 shadow-md hover:shadow-xl"
           >
-            Get Free Estimate
+            Contact Us
           </button>
+          </Link>
         </div>
       </section>
 

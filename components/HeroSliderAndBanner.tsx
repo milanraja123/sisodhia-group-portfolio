@@ -2,8 +2,20 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ChevronLeft, ChevronRight, Play, Pause, MapPin, Layers, Building2, Compass, ArrowRight, Sparkles } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Play,
+  Pause,
+  MapPin,
+  Layers,
+  Building2,
+  Compass,
+  ArrowRight,
+  Sparkles,
+} from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface SlideData {
   id: string;
@@ -20,11 +32,14 @@ interface HeroSliderAndBannerProps {
   onContactClick: () => void;
 }
 
-export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBannerProps) {
+export default function HeroSliderAndBanner({
+  onContactClick,
+}: HeroSliderAndBannerProps) {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const progressRef = useRef(0);
 
   const slides: SlideData[] = [
     {
@@ -59,10 +74,20 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
     },
     {
       id: "slide4",
-      imageSrc: "/images/cretonix_slider_2_1779737823866.png",
+      imageSrc: "/images/cretonix_scaffold_photo_1779733453800.png",
       tag: "Infrastructure & Manufacturing",
       title: "Built on Trust, Driven by Quality",
       desc: "Reliable manufacturing operations and infrastructure development delivered on time, every time.",
+      metric: "ASTM A992 Grade Frames",
+      location: "Pacific Tech Hub",
+      specIcon: Compass,
+    },
+    {
+      id: "slide5",
+      imageSrc: "/images/Advertising.png",
+      tag: "Advertising, Branding & Events",
+      title: "Building Visibility, Strengthening Brands",
+      desc: "From promotional campaigns to corporate events, we deliver innovative branding and marketing solutions that drive engagement and leave lasting impressions.",
       metric: "ASTM A992 Grade Frames",
       location: "Pacific Tech Hub",
       specIcon: Compass,
@@ -82,13 +107,15 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
     const totalSlides = slides.length;
 
     timerRef.current = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          setCurrentIdx((curr) => (curr + 1) % totalSlides);
-          return 0;
-        }
-        return prev + increment;
-      });
+      progressRef.current += increment;
+
+      if (progressRef.current >= 100) {
+        progressRef.current = 0;
+        setProgress(0);
+        setCurrentIdx((curr) => (curr + 1) % totalSlides);
+      } else {
+        setProgress(progressRef.current);
+      }
     }, intervalTime);
 
     return () => {
@@ -98,16 +125,19 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
 
   const handleNext = () => {
     setCurrentIdx((prev) => (prev + 1) % slides.length);
+    progressRef.current = 0;
     setProgress(0);
   };
 
   const handlePrev = () => {
     setCurrentIdx((prev) => (prev - 1 + slides.length) % slides.length);
+    progressRef.current = 0;
     setProgress(0);
   };
 
   const selectSlide = (index: number) => {
     setCurrentIdx(index);
+    progressRef.current = 0;
     setProgress(0);
   };
 
@@ -229,14 +259,15 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
 
             {/* Live Slider Actions */}
             <div className="flex flex-wrap items-center gap-4 pt-3">
+              <Link href={"/contact"}>
               <button
-                onClick={onContactClick}
+                // onClick={onContactClick}
                 className="group flex items-center gap-3 bg-[#eab308] hover:bg-[#ca8a04] text-black font-extrabold px-8 py-4.5 rounded-full shadow-lg transition-all duration-300 scale-102 hover:scale-105 cursor-pointer text-[11px] uppercase tracking-widest"
               >
                 Discuss Projects
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
               </button>
-
+              </Link>
               {/* <a
                 href="#about-us"
                 className="inline-flex items-center gap-2 hover:text-[#eab308] text-xs font-mono font-bold uppercase tracking-widest px-4 py-3 border border-white/15 bg-white/5 backdrop-blur-sm rounded-full hover:bg-white/10 transition-colors"
@@ -319,7 +350,9 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
                   key={i}
                   onClick={() => selectSlide(i)}
                   className={`h-1.5 rounded-full transition-all duration-350 cursor-pointer ${
-                    currentIdx === i ? "w-8 bg-[#eab308]" : "w-1.5 bg-white/30 hover:bg-white/60"
+                    currentIdx === i
+                      ? "w-8 bg-[#eab308]"
+                      : "w-1.5 bg-white/30 hover:bg-white/60"
                   }`}
                   aria-label={`Go to slide ${i + 1}`}
                 />
@@ -336,7 +369,11 @@ export default function HeroSliderAndBanner({ onContactClick }: HeroSliderAndBan
               className="p-3 rounded-full border border-white/10 hover:border-white/30 hover:bg-white/5 transition-all text-zinc-300 hover:text-white cursor-pointer"
               title={isPlaying ? "Pause autoplay" : "Start autoplay"}
             >
-              {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+              {isPlaying ? (
+                <Pause className="w-3.5 h-3.5" />
+              ) : (
+                <Play className="w-3.5 h-3.5" />
+              )}
             </button>
 
             {/* Slide Prev Button */}

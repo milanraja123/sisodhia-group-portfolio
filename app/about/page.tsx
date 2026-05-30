@@ -167,13 +167,13 @@ export default function AboutPage() {
               </p>
 
               <div className="flex flex-wrap gap-4 pt-4">
-                <button
+                {/* <button
                   onClick={() => setIsContactOpen(true)}
                   className="group flex items-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
                 >
                   Start a Project
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </button> */}
                 <Link
                   href="/services"
                   className="flex items-center gap-2 border border-zinc-300 hover:border-black text-zinc-700 hover:text-black text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full transition-all duration-300"
@@ -345,13 +345,13 @@ export default function AboutPage() {
                   With 19+ years of experience across multiple industries, we bring the expertise,
                   resources, and commitment needed to deliver exceptional results for every client.
                 </p>
-                <button
+                {/* <button
                   onClick={() => setIsContactOpen(true)}
                   className="group flex items-center gap-2 bg-[#111111] hover:bg-zinc-800 text-white text-[11px] font-bold uppercase tracking-widest px-6 py-3 rounded-full shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 mt-4"
                 >
                   Get in Touch
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </button> */}
               </div>
 
               <div className="lg:col-span-5">

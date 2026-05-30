@@ -4,6 +4,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronDown, MapPin } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
+import logo from "@/assests/SG_logo.png";
 
 interface FaqItem {
   id: string;
@@ -196,20 +198,16 @@ export default function FaqFooterSection({
         <div className="max-w-7xl mx-auto space-y-12">
           {/* Top Brand Header Block */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-10 border-b border-zinc-800/80">
-            {/* Custom stylized Brand Icon */}
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-white text-black rounded-lg flex items-center justify-center shadow font-black text-lg">
-                S
-              </div>
-              <div>
-                <span className="text-2xl font-black uppercase tracking-tighter text-white font-display block leading-none">
-                  Sisodiya
-                </span>
-                <span className="text-[10px] uppercase tracking-widest text-[#ca8a04] font-bold font-mono">
-                  Groups
-                </span>
-              </div>
-            </div>
+            {/* Brand Logo */}
+            <Link href="/" className="flex items-center">
+              <Image
+                src={logo}
+                alt="Sisodiya Group"
+                width={160}
+                height={50}
+                className="h-12 w-auto object-contain"
+              />
+            </Link>
 
             <div className="max-w-md text-zinc-400 text-xs sm:text-[13px] leading-relaxed">
               With 19+ years in business, Sisodiya Groups offers manpower
@@ -219,16 +217,17 @@ export default function FaqFooterSection({
           </div>
 
           {/* Horizontally Listed Key Services Row (Mockup center aesthetic) */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 text-center border-b border-zinc-805/40">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 py-4 text-center border-b border-zinc-805/40">
             {[
               "Manpower Supply",
               "Construction",
               "Trading",
               "Training & Audits",
+              "Advertising, Branding & Events"
             ].map((service) => (
               <div
                 key={service}
-                className="py-3 px-1 border border-zinc-800 rounded-xl hover:border-[#ca8a04] hover:bg-zinc-900/50 transition-all duration-300 text-sm font-bold text-white uppercase tracking-wider"
+                className="py-3 px-2 border border-zinc-800 rounded-xl hover:border-[#ca8a04] hover:bg-zinc-900/50 transition-all duration-300 text-[10px] md:text-xs font-bold text-white uppercase tracking-wider whitespace-nowrap"
               >
                 {service}
               </div>
@@ -381,9 +380,12 @@ export default function FaqFooterSection({
                 <span className="text-[9px] font-bold font-mono text-zinc-500 uppercase tracking-widest block">
                   Direct Line
                 </span>
-                <p className="text-lg font-black text-white hover:text-[#ca8a04] transition-colors font-display">
-                  +91 98100 00000
-                </p>
+                <a href="tel:+919014820818" className="block">
+                  <p className="text-lg font-black text-white hover:text-[#ca8a04] transition-colors font-display">
+                    +91 90148 20818
+                  </p>
+                  <span className="text-xs text-zinc-500">Mr. Vikky</span>
+                </a>
               </div>
 
               <div className="space-y-1.5">
